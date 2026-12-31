@@ -203,6 +203,8 @@ function renderTabs(){
     b.onclick = () => { st.sec = s.id; st.view = "quiz"; save(); renderAll(); window.scrollTo({top:0}); };
     box.appendChild(b);
   });
+  const on = box.querySelector(".tab.on");
+  if(on && on.scrollIntoView) on.scrollIntoView({inline:"nearest", block:"nearest"});
 }
 
 function renderTop(){
