@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3d63">
+<title>Nose MCQs</title>
+<style>
+:root{
+  --ink:#16202c; --muted:#5b6b7c; --line:#dde3ea; --bg:#f4f6f9; --card:#fff;
+  --brand:#1f3d63; --brand-soft:#e8eef6; --ok:#1c6f47; --ok-soft:#e5f3ec;
+  --bad:#9f2536; --bad-soft:#fbe9ec; --shadow:0 1px 2px rgba(16,32,52,.06),0 6px 18px rgba(16,32,52,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:17px; line-height:1.5;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px;box-shadow:0 2px 10px rgba(16,32,52,.12);
+}
+.top .row{display:flex;align-items:center;gap:10px}
+.top .ttl{font-size:14px;font-weight:600;letter-spacing:.2px;opacity:.92;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.bar{height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .25s ease;border-radius:99px}
+.screen{display:none;padding-top:18px}
+.screen.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+h1{font-size:22px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pill{font-size:13px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 11px;font-weight:600}
+button{font-family:inherit}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:17px;font-weight:600;
+  background:var(--brand);color:#fff;margin-top:10px;cursor:pointer;min-height:52px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.note{background:#fff8e6;border:1px solid #f0e0b0;color:#6b5314;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qnum{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.4px;text-transform:uppercase}
+.sect{font-size:12.5px;font-weight:600;color:var(--muted);background:#eef1f5;border-radius:999px;padding:3px 10px;display:none;margin-bottom:10px}
+.qstate{font-size:13px;color:var(--muted)}
+.qtext{font-size:18.5px;line-height:1.45;font-weight:600;margin:0 0 16px;letter-spacing:-.1px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px;font-size:16.5px;line-height:1.4;color:var(--ink);cursor:pointer;min-height:54px}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--brand);background:#f7fafd}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;opacity:1}
+.fb{margin-top:14px;font-size:15px;font-weight:600;display:none}
+.fb.on{display:block}
+.fb.good{color:var(--ok)}
+.fb.wrong{color:var(--bad)}
+.fb.info{color:var(--muted);font-weight:500}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(244,246,249,.96);
+  backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+nav.bottom .inner{max-width:720px;margin:0 auto;padding:0 16px;display:flex;gap:10px}
+nav.bottom button{flex:1;border-radius:12px;padding:14px 10px;font-size:16px;font-weight:600;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--brand)}
+nav.bottom button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+nav.bottom button:disabled{opacity:.45}
+.score{text-align:center;padding:8px 0 4px}
+.score .big{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.score .lbl{color:var(--muted);font-size:14.5px;margin-top:4px}
+.stats{display:flex;gap:10px;margin:18px 0 6px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.rev{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.revitem{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px}
+.revitem.wrong{border-left-color:var(--bad)}
+.revitem.right{border-left-color:var(--ok)}
+.revitem.skip{border-left-color:#c9a227}
+.revitem .n{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.revitem .q{font-weight:600;margin:6px 0 10px;font-size:16px}
+.revitem .line{font-size:15px;margin-top:4px}
+.revitem .you{color:var(--bad)}
+.revitem .cor{color:var(--ok)}
+.revitem .you.ok{color:var(--ok)}
+.revitem .na{color:var(--muted)}
+footer.foot{color:var(--muted);font-size:12.5px;text-align:center;padding:22px 8px 8px}
+footer.foot .other{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+footer.foot .other a{color:var(--brand);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#e8edf3;--muted:#9aabbd;--line:#2a3746;--bg:#101821;--card:#16202b;--brand:#2a4f7d;--brand-soft:#1d2c3d;
+        --ok:#5fd39b;--ok-soft:#122a20;--bad:#ff8fa0;--bad-soft:#2c151b}
+  nav.bottom{background:rgba(16,24,33,.96)}
+  .opt{background:var(--card)}
+  .btn.ghost{background:var(--card)}
+  nav.bottom button{background:var(--card)}
+  .note{background:#2a2413;border-color:#4a3f1c;color:#e8d79a}
+  .stat{background:var(--card)}
+  .revitem{background:var(--card)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div class="ttl">Nose</div>
+      <div class="chip" id="chip">0/121</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="screen on" id="start">
+    <div class="card">
+      <h1>Nose MCQs</h1>
+      <p class="sub">All 121 marked questions from the file, one at a time.</p>
+      <div class="meta">
+        <span class="pill">121 questions</span>
+        <span class="pill">answers from the file</span>
+      </div>
+      
+      <button class="btn" id="startBtn">Start</button>
+      <button class="btn ghost" id="resumeBtn" style="display:none">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" id="qnum">Question 1</div>
+        <div class="qstate" id="qstate"></div>
+      </div>
+      <div class="sect" id="sect"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="card">
+      <div class="score">
+        <div class="big" id="bigScore">0%</div>
+        <div class="lbl" id="scoreLbl"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <button class="btn" id="againBtn">Start over</button>
+      <button class="btn ghost" id="reviewBtn">Show all questions</button>
+    </div>
+    <div class="rev" id="rev"></div>
+  </section>
+
+  <footer class="foot">Built from ENT_Nose_Marked_MCQs_Solved.pdf<div class="other"><a href="https://alphonsopool61.github.io/ent-quiz/ear.html">Ear</a><a href="https://alphonsopool61.github.io/ent-quiz/larynx.html">Larynx</a><a href="https://alphonsopool61.github.io/ent-quiz/pharynx.html">Pharynx &amp; Esophagus</a><a href="https://alphonsopool61.github.io/ent-quiz/">All quizzes</a></div></footer>
+</main>
+
+<nav class="bottom" id="nav">
+  <div class="inner">
+    <button id="prevBtn">Back</button>
+    <button id="nextBtn" class="primary">Next</button>
+  </div>
+</nav>
+
+<script>
+const DATA = [{"n":466,"q":"The following paranasal sinuses does not open in the middle meatus:","options":["Sphenoid sinus","Maxillary sinus","Frontal sinus","Anterior ethmoid air cells"],"section":null,"answer":"a"},{"n":467,"q":"Recurrent severe unilateral epistaxis in adolescent boy is most likely to be due to:","options":["Nasopharyngeal angiofibroma","Antro-choanal polyp","Nasopharyngeal carcinoma","Chronic sinusitis"],"section":null,"answer":"a"},{"n":468,"q":"Epistaxis from above the middle turbinate may need ligation of the:","options":["Maxillary artery","External carotid artery","Internal carotid artery","Anterior ethmoid artery"],"section":null,"answer":"d"},{"n":470,"q":"Bilateral cautery of Little's area if carried out at the same time may be complicated by:","options":["Septal hematoma","Septal abscess","Septal perforation","Deviated septum"],"section":null,"answer":"c"},{"n":471,"q":"Cacosmia means:","options":["Altered smell sensation","Decreased smell sensation","A true sense of offensive odor","A false sense of offensive odor"],"section":null,"answer":"c"},{"n":475,"q":"What is the main function of nasal turbinates?","options":["Drainage of sinuses","Structural support of the nose","Humidify and filter inspired air","Aid in speech resonance"],"section":null,"answer":"c"},{"n":476,"q":"Cacosmia may be caused by","options":["Primary atrophic rhinitis","Secondary atrophic rhinitis","Frontal sinusitis","Maxillary sinusitis of dental origin"],"section":null,"answer":"d"},{"n":484,"q":"In case of mild epistaxis, the favorable patient position is:","options":["Sitting with the head extended backwards","Sitting with the head flexed forwards","Lying down in the prone position","Lying down in the supine position"],"section":null,"answer":"b"},{"n":492,"q":"The maxillary sinus is related inferiorly to","options":["1st molar and 1st premolar teeth.","2nd molar and 2nd premolar teeth.","2nd molar and 1st premolar teeth.","2nd premolar and 1st molar teeth."],"section":null,"answer":"d"},{"n":495,"q":"The site of drainage of the posterior ethmoid air sinus is to","options":["The inferior meatus","The middle meatus","The superior meatus","The sphenoethmoidal recess"],"section":null,"answer":"c"},{"n":496,"q":"Unilateral watery nasal discharge is a manifestation of","options":["Cerebrospinal rhinorrhoea","Nasal allergy","Common cold","Nasal polyposis"],"section":null,"answer":"a"},{"n":497,"q":"Unilateral offensive blood-stained nasal discharge in a child is highly suggestive of","options":["Tumour in the nose","Acute sinusitis","Foreign body impaction in the nose","Rhinoscleroma"],"section":null,"answer":"c"},{"n":498,"q":"The site of drainage of the sphenoid air sinus is to","options":["The inferior meatus","The middle meatus","The sphenoethmoidal recess","The superior meatus"],"section":null,"answer":"c"},{"n":500,"q":"Which one of the paranasal sinuses isn’t present at birth","options":["Anterior ethmoidal sinus","Posterior ethmoidal sinus","Maxillary sinus","Sphenoidal sinus"],"section":null,"answer":"d"},{"n":501,"q":"Offensive blood-stained nasal discharge in elderly is highly suggestive of","options":["Acute sinusitis","Tumor in the nose","Foreign body impaction in the nose","Rhinoscleroma"],"section":null,"answer":"b"},{"n":502,"q":"The best treatment of mild epistaxis from little s area is:","options":["Anterior nasal pack","Cautery of the bleeding point","Posterior nasal pack","Blood transfusion"],"section":null,"answer":"b"},{"n":509,"q":"The internal carotid artery shares in the blood supply of the nasal septum through the","options":["Anterior ethmoidal artery","Greater palatine artery","Sphenopalatine artery","Superior labial artery"],"section":null,"answer":"a"},{"n":510,"q":"Unilateral nasal obstruction may be caused by","options":["Common cold","Congenital choanal atreasia","Nasal allergy","Nasal polyposis"],"section":null,"answer":"b"},{"n":511,"q":"Mucopurulent discharge trickling from above the middle turbinate is a criterion of","options":["Acute anterior ethmoidal sinusitis","Acute frontal sinusitis","Acute maxillary sinusitis","Acute posterior ethmoidal sinusitis"],"section":null,"answer":"d"},{"n":515,"q":"The following paranasal sinuses are not present at birth:","options":["Ethmoid and maxillary sinuses","Frontal and ethmoid sinuses","Frontal and sphenoid sinuses","Sphenoid and ethmoid sinuses"],"section":null,"answer":"c"},{"n":516,"q":"In management of epistaxis","options":["Check for signs of shock first","Investigate for cause of epistaxis first","Localize the site of bleeding first","Cauterize the bleeding point first"],"section":null,"answer":"a"},{"n":520,"q":"Constituents of nasal septum do not include:","options":["Maxillary crest","Perpendicular plate of palatine bone","Quadrangular cartilage","Vomer"],"section":null,"answer":"b"},{"n":525,"q":"Bulla ethmoidalis is present in:","options":["Inferior nasal meatus","Middle nasal meatus","Superior nasal meatus","Nasopharynx"],"section":null,"answer":"b"},{"n":540,"q":"The most common site of nasal bleeding is:","options":["Little's area.","Mac Ewing triangle.","Pyriform fossa.","Sphenoethmoidal recess."],"section":null,"answer":"a"},{"n":545,"q":"Suffocation at birth that is relieved by opening of the mouth and difficult suckling is a manifestation of:","options":["Bilateral choanal atresia","Adenoid enlargement","Birth trauma to the nose leading to deviated nasal septum","All of the above"],"section":null,"answer":"a"},{"n":549,"q":"A 3-month-old infant presents with nasal obstruction and feeding difficulties. Which investigation is most useful to diagnose choanal atresia?","options":["Plain skull X-ray","CT scan of nose and paranasal sinuses","Nasal endoscopy","MRI of head"],"section":null,"answer":"b"},{"n":551,"q":"In congenital choanal atresia the following statement is correct:","options":["The newly born is a mouth breather so there is minimal effect on respiration","Bilateral affection could be fatal at birth","Sinusitis is the first manifestation","Surgery should be postponed till the age 18 years in all cases"],"section":null,"answer":"b"},{"n":554,"q":"The following is incorrect about unilateral choanal atresia:","options":["The atresia could be bony or membranous","The situation may present by unilateral nasal obstruction","The situation may present by unilateral nasal glue-like discharge","It is emergency situation discovered at birth and may lead to death"],"section":null,"answer":"d"},{"n":555,"q":"Conservative management of CSF rhinorrhea does not include","options":["Avoid straining","Avoid nose blowing","Patient is nursed in the semi-setting position","Anterior nasal packing to stop the leak"],"section":null,"answer":"d"},{"n":556,"q":"Anterior septal perforation may be caused by:","options":["Polypectomy","Adenoidectomy","Rhinoscleroma","Bilateral cautery for epistaxis"],"section":null,"answer":"d"},{"n":557,"q":"Perforation of bony part of the nasal septum occurs in:","options":["Sarcoidosis.","Rhinoscleroma.","Tuberculosis.","Syphilis."],"section":null,"answer":"d"},{"n":558,"q":"Septal hematoma is treated by:","options":["Antibiotics","Antihistaminic","Drainage and pack","Septal perforation"],"section":null,"answer":"c"},{"n":562,"q":"Unilateral chronic maxillary sinusitis is usually of:","options":["Nasal origin.","Dental origin.","Orbital origin.","Blood borne origin."],"section":null,"answer":"b"},{"n":564,"q":"A 50-year-old female complains of thick nasal discharge and facial tenderness for 4 months. She used to have short attacks used to improve after using antibiotics. Nasal endoscopy reveals nasal polyps that are almost completely blocking the nasal cavity. What is the standard radiological technique to evaluate her illness?","options":["CT scan of the paranasal sinuses","Plain X-ray of the paranasal sinuses","PET scan","MRI of the paranasal sinuses"],"section":null,"answer":"a"},{"n":566,"q":"Which condition is characterized by apple-jelly nodules on the nasal mucosa?","options":["Sarcoidosis","Rhinoscleroma","Syphilis","Lupus vulgaris"],"section":null,"answer":"d"},{"n":571,"q":"In a patient presenting with chronic rhinosinusitis, which clinical picture would suggest a fungal etiology?","options":["Purulent discharge","Black necrotic tissue in the nasal cavity","Facial pain","Fever"],"section":null,"answer":"b"},{"n":573,"q":"A 30-year-old male patient with bilateral nasal obstruction, broadened nose, mild epistasis, and mild laryngeal stridor is a case of:","options":["Allergic nasal polypi","Nasal malignancy","Common cold","Scleroma"],"section":null,"answer":"d"},{"n":574,"q":"A 7-year-old boy is brought to the family physician by his father because of redness and swelling of his left eye for 24 hours. Three weeks ago, the boy received a 3-day course of antibiotics for sinusitis. Examination of the left eye reveals proptosis, erythema, and tenderness on movement. The child also exhibits purulent nasal discharge. What is the best management?","options":["Repeat the same antibiotic for 10 days","Admitting the patient after an urgent CT scan","Add clindamycin to the antibiotic regimen","This is a self-limiting disease that does not require any intervention"],"section":null,"answer":"b"},{"n":576,"q":"In cases of infective rhinitis caused by viral infection (coryza), what would be an appropriate management strategy?","options":["Symptomatic treatment (decongestants, analgesics)","Antibiotics","Surgery","Antihistamines only"],"section":null,"answer":"a"},{"n":579,"q":"Radical antrum operation is indicated in:","options":["Acute sinusitis","Chronic frontal sinusitis","Oroantral fistula","Chronic sphenoiditis"],"section":null,"answer":"c"},{"n":580,"q":"Nasal furunculosis is due to:","options":["Staphylococcal infection of a pilosebaceous gland.","T.B infection of nasal mucosa.","Fungal infection of nasal skin.","H influenza infection of the nose."],"section":null,"answer":"a"},{"n":581,"q":"If a patient represented with edema & swelling after fracture nasal bones:","options":["Repair should be done immediately.","Repair should be delayed for 3-10 days.","Repair should be delayed for 30 days.","Repair should be delayed for 3 months."],"section":null,"answer":"b"},{"n":584,"q":"The following isn’t characteristic about the treatment of CSF rhinorrhea:","options":["Antibiotics to avoid infection.","Nasal drops.","Treatment of the cause.","Avoid nose blowing."],"section":null,"answer":"b"},{"n":586,"q":"The following isn’t a possible cause of a nasal septal perforation:","options":["Syphilis","TB","Rhinoscleroma","Leprosy"],"section":null,"answer":"c"},{"n":587,"q":"A septal abscess must be drained immediately as it may cause:","options":["Nasal deformity","Cavernous sinus thrombosis","Orbital cellulitis","Frontal lobe abscess"],"section":null,"answer":"b"},{"n":588,"q":"A patient with CSF rhinorrhea that developed fever is mostly complicated by:","options":["Nasal furunculosis","Frontal sinusitis","Meningitis","Cavernous sinus thrombosis"],"section":null,"answer":"c"},{"n":589,"q":"A patient that presented two months after fracture of the nasal bones is managed by:","options":["Reduction of the fracture by Walsham's forceps","Medical treatment","Septorhinoplasty","Caldwel-Luc operation"],"section":null,"answer":"c"},{"n":590,"q":"A sepal abscess accompanied by a high fever, rigors, facial edema, diplopia and blurred vision is complicated by:","options":["Lateral sinus thrombophlebitis","Cavernous sinus thrombosis","Meningitis","Frontal lobe abscess"],"section":null,"answer":"b"},{"n":593,"q":"Which of the following isn’t a complication of septal abscess","options":["Cavernous sinus thrombosis","Necrosis of quadrilateral septal cartilage","Septal perforation","Superior sagittal sinus thrombosis"],"section":null,"answer":"d"},{"n":594,"q":"Biochemical analysis of the discharge in cerebrospinal rhinorrhea shows that it is:","options":["Contain glucose","Contain mucus","Contains albumin","Dose not contain B2 transferrin"],"section":null,"answer":"a"},{"n":595,"q":"The following statement is true for CSF rhinorrhea","options":["Associated with nasal obstruction","The discharge contains B2 transferrin","Treated by tight nasal packing as first aid measure","Usually bilateral"],"section":null,"answer":"b"},{"n":598,"q":"The commonest cause of oroantral fistula is:","options":["Acute sinusitis","Dental extraction of upper second premolar tooth","Motor car accidents","Radical antrum operation"],"section":null,"answer":"b"},{"n":604,"q":"The nasal discharge in cerebrospinal rhinorrhea is","options":["Bilateral","Decrease with straining and leaning forward","Stiffen in the handkerchief","Watery"],"section":null,"answer":"d"},{"n":606,"q":"Furunculosis of the nasal vestibule may be complicated by","options":["Cavernous sinus thrombophlebitis","Chronic rhinitis","Frontal sinusitis","Osteomyelitis of the maxillary bone"],"section":null,"answer":"a"},{"n":614,"q":"Which of the following is a common symptom of nasal septal abscess?","options":["Tender nasal dorsum swelling","Epistaxis only","Nasal obstruction with anosmia","No symptoms"],"section":null,"answer":"a"},{"n":619,"q":"The presence of unilateral nasal discharge with foul odor in a child should raise suspicion for:","options":["Nasal polyp","Foreign body","Viral rhinitis","Allergic rhinitis"],"section":null,"answer":"b"},{"n":622,"q":"Which of the following conditions is associated with \"saddle nose\" deformity?","options":["Sarcoidosis","Rhinoscleroma","Syphilis","Cystic fibrosis"],"section":null,"answer":"c"},{"n":623,"q":"After dental extraction of the upper second premolar tooth of twenty-five years old patient, the dentist noticed that the patient could blow air from his nose into his mouth. A diagnosis of oroantral fistula was put. The best option for treating this patient is","options":["Conservative treatment","Repair by buccal flap","Simple stitching of the gum","Repair by palatal flap"],"section":null,"answer":"c"},{"n":624,"q":"A 36-year-old male exhibits nose bleeding and crusting. He has never had nasal surgery. After cleaning his nose in the clinic, you notice a posterior septal perforation. Which of the following can cause this perforation?","options":["Syphilis","Lupus","Cauterization","Nose picking"],"section":null,"answer":"a"},{"n":625,"q":"A young adult male is involved in motor vehicle accident and has sustained facial trauma. He still has copious clear watery drainage from his nose 24 h later. The next step is :","options":["Blowing the nose to clear the nasal cavity","Bed rest and placing him on prophylactic antibiotics","Bilateral nasal packing","Putting his head down"],"section":null,"answer":"b"},{"n":629,"q":"The ideal antimicrobial therapy for rhinoscleroma is:","options":["Rifampicin","Streptomycin","Ampicillin","Local tetracycline"],"section":null,"answer":"a"},{"n":630,"q":"The organism involved in the pathogenesis of primary atrophic rhinitis is:","options":["Klebsiella rhinoscleromatous","Klebsiella ozynae","Both of the above","None of the above"],"section":null,"answer":"b"},{"n":633,"q":"Mikulicz cell is a characteristic histological finding in:","options":["Rhinoscleroma.","Rhinosporodosis.","Aspergillosis.","Sarcoidosis."],"section":null,"answer":"a"},{"n":634,"q":"Russell bodies is a characteristic histological finding in:","options":["Rhinoscleroma.","Rhinosporodosis.","Aspergillosis.","Sarcoidosis."],"section":null,"answer":"a"},{"n":635,"q":"Pott’s puffy tumor is a complication of frontal sinusitis characterized by:","options":["Subperiosteal abscess and osteomyelitis of frontal bone","Orbital abscess","Cavernous sinus thrombosis","Meningitis"],"section":null,"answer":"a"},{"n":637,"q":"The primary aim of Functional Endoscopic Sinus Surgery (FESS) is to:","options":["Remove nasal septum","Restore sinus ventilation and drainage","Remove nasal polyps only","Correct nasal bone deformities"],"section":null,"answer":"b"},{"n":639,"q":"The following isn’t a symptom in primary atrophic rhinitis","options":["Foetor smelt by the patient","Foetor smelt by the neighboring","Crusty nasal discharge","Epistaxis"],"section":null,"answer":"a"},{"n":655,"q":"All the following are possible complications of acute sinusitis except:","options":["Temporal lobe brain abscess","Cavernous sinus thrombosis","Orbital cellulitis","Osteomyelitis"],"section":null,"answer":"a"},{"n":663,"q":"Tuberculosis of thc nose leads to perforation of the:","options":["Bony nasal septum","Cartilaginous nasal septum","Palate","Cribriform plate of the ethmoid"],"section":null,"answer":"b"},{"n":664,"q":"Russel body in the histopathological picture of rhinoscleroma is:","options":["Degenerated macrophages","Degenerated plasma cell","Degenerated fibroblast","Cellular deposits from degenerated cells"],"section":null,"answer":"b"},{"n":667,"q":"In common cold, the best treatment is","options":["Analgesics.","Antiviral.","Antibiotics.","Rest and plenty of fluids."],"section":null,"answer":"d"},{"n":670,"q":"Choose the false statement regarding to atrophic rhinitis:","options":["Local treatment is with glucose 25 per cent in glycerin drops","Nasal granuloma has role in this disease","The patient suffers from cacosmia","The primary endocrinal cause is common in women"],"section":null,"answer":"c"},{"n":672,"q":"Which of the following statements is incorrect? Functional endoscopic sinus surgery:","options":["Blindness isn’t a complication","CSF leak is a complication","Is the new surgical treatment of chronic sinusitis","Pituitary surgery may be performed by this method"],"section":null,"answer":"a"},{"n":674,"q":"The commonest complication of sinusitis is","options":["Cavernous sinus thrombophlebitis","Frontal lobe abscess","Frontal mucocele","Orbital infection"],"section":null,"answer":"d"},{"n":675,"q":"Cranial complications of sinusitis are not including","options":["Mucocele","Cavernous sinus thrombosis","Osteomyelitis","Pyocele"],"section":null,"answer":"b"},{"n":684,"q":"Periodic headache is a characteristic symptom in:","options":["Frontal sinusitis.","Ethmoidal sinusitis.","Maxillary sinusitis.","Meningitis."],"section":null,"answer":"a"},{"n":687,"q":"The commonest complication of sinusitis is:","options":["Meningitis.","Orbital infections.","Extradural abscess.","Brain abscess."],"section":null,"answer":"b"},{"n":692,"q":"The commonest route of infection in acute sinusitis is:","options":["Blood borne route","Dental route","External route","Nasal route"],"section":null,"answer":"d"},{"n":693,"q":"In management of sinusitis, which statement isn’t correct?","options":["CSF leak is a complication of surgical treatment","FESS is the best surgical method of treatment","Orbital abscess and brain abscess are complications of sinusitis","Surgery is indicated only in patient with complications"],"section":null,"answer":"d"},{"n":694,"q":"Chronic sinusitis has:","options":["Low grade fever.","Intermittent fever.","Remittent fever.","No fever."],"section":null,"answer":"d"},{"n":699,"q":"In frontal sinusitis, the discharge is in:","options":["The anterior part of the middle meatus.","The posterior part of the middle meatus.","All over the middle meatus.","The inferior meatus."],"section":null,"answer":"a"},{"n":700,"q":"In posterior ethmoidal sinusitis, the discharge is in:","options":["The anterior part of the middle nasal meatus.","The posterior part of the middle nasal meatus.","Superior nasal meatus.","The inferior meatus."],"section":null,"answer":"c"},{"n":701,"q":"Mucopurulent discharge trickling from above the middle turbinate is a criterion of:","options":["Acute anterior ethmoidal sinusitis","Acute frontal sinusitis","Acute maxillary sinusitis","Acute posterior ethmoidal sinusitis"],"section":null,"answer":"d"},{"n":703,"q":"Antro-choanal polyp arises from:","options":["Ethmoid sinus","Sphenoid sinus","Maxillary sinus","Middle turbinate"],"section":null,"answer":"c"},{"n":705,"q":"Allergic rhinitis isn’t characterized by:","options":["Attacks of sneezing","Watery or mucoid rhinorrhea","Antrochoanal polyp","Pale or bluish nasal mucosa"],"section":null,"answer":"c"},{"n":709,"q":"The typical color and texture of nasal polyps on endoscopic examination is:","options":["Red and ulcerated","Grey, smooth, and translucent","Brown and crusted","White and fibrotic"],"section":null,"answer":"b"},{"n":713,"q":"What is the definitive treatment of nasal polyps refractory to medical therapy?","options":["Nasal saline irrigation","Endoscopic sinus surgery","Immunotherapy","Radiofrequency ablation"],"section":null,"answer":"b"},{"n":714,"q":"Nasal discharge in allergic rhinitis is usually:","options":["Purulent","Clear and watery","Bloody","Foul smelling"],"section":null,"answer":"b"},{"n":715,"q":"Eosinophils in great numbers in nasal secretion is a finding in:","options":["Atrophic rhinitis.","Chronic rhinitis.","Allergic rhinitis.","Acute rhinitis."],"section":null,"answer":"c"},{"n":717,"q":"The allergic nasal polyp is:","options":["Soft & mobile.","Firm & non mobile.","Reddish in color.","Markedly sensitive to touch."],"section":null,"answer":"a"},{"n":718,"q":"The purpose of hyposensitization is:","options":["Confuse the immune system by new antigens","Prevent the formation of specific lgE","To produce blocking lgG","To produce blocking lgM"],"section":null,"answer":"c"},{"n":721,"q":"Which of the following isn’t typically involved in the pathophysiology of allergic rhinitis?","options":["IgE-mediated hypersensitivity","Mast cell degranulation","Neutrophilic infiltration","Histamine release"],"section":null,"answer":"c"},{"n":725,"q":"The most common site of origin of allergic nasal polypi is:","options":["Maxillary sinus.","Ethmoidal sinus.","Frontal sinus.","Sphenoid sinus."],"section":null,"answer":"b"},{"n":726,"q":"Nasal allergy is type:","options":["I hypersensitivity","II hypersensitivity","III hypersensitivity","IV hypersensitivity"],"section":null,"answer":"a"},{"n":729,"q":"The drug that prevents mast cell degranulation in allergic rhinitis is:","options":["Beclomethasone","Cromoglycate","Ketoconazole","Salicylic acid"],"section":null,"answer":"b"},{"n":732,"q":"Nasal endoscopy in allergic rhinitis reveals:","options":["Pale, edematous mucosa","Red and inflamed mucosa","Purulent discharge","Septal perforation"],"section":null,"answer":"a"},{"n":734,"q":"Which tumor is benign but locally aggressive in the nasal cavity?","options":["Nasopharyngeal carcinoma","Inverted papilloma","Squamous cell carcinoma","Lymphoma"],"section":null,"answer":"b"},{"n":737,"q":"A patient with chronic nasal obstruction has a mass in the nasal cavity. Biopsy reveals squamous epithelium proliferation with inversion. Diagnosis?","options":["Inverted papilloma","Squamous cell carcinoma","Nasal polyp","Lymphoma"],"section":null,"answer":"a"},{"n":739,"q":"Which imaging is preferred for evaluation of bony erosion by sinonasal tumors?","options":["CT scan","MRI","Ultrasound","Plain X-ray"],"section":null,"answer":"a"},{"n":740,"q":"The best treatment for non-recurrent antrochoanal polyp is","options":["Caldwell Luc’s Surgery.","Combined FESS and Mini-Caldwell Luc’s Surgery.","FESS (functional endoscopic sinus surgery).","Simple removal using Luc’s forceps."],"section":null,"answer":"c"},{"n":741,"q":"Allergic shiners are","options":["Generalized puffiness around the eye.","Infra-orbital skin darkness.","Nasal polyp.","Skin crease above nasal tip."],"section":null,"answer":"b"},{"n":742,"q":"The following isn’t characteristic of allergic nasal polyposis:","options":["Multiple","Insensitive to touch","Bleed on touch","Bilateral"],"section":null,"answer":"c"},{"n":743,"q":"Which of the following statements is incorrect? Allergic rhinitis:","options":["Pollens may be antigens","Is an antigen antibody reaction with IgA production","May be associated with polyps","May be treated by steroids"],"section":null,"answer":"b"},{"n":746,"q":"Using mast cell stabilizers as part of nasal allergy prophylaxis is used:","options":["In all cases of nasal allergy.","When the responsible allergen is known and can be avoided.","When the responsible allergen is known and cannot be avoided.","When the responsible allergen is unknown."],"section":null,"answer":"d"},{"n":751,"q":"In unilateral nasal polyp","options":["Allergic rhinitis is a common cause","Anosmia is a symptom","CT is an essential investigation","Cystic fibrosis is a common etiology"],"section":null,"answer":"c"},{"n":752,"q":"The main manifestation of antrochoanal polyp is:","options":["Proptosis.","Unilateral nasal obstruction.","Headache.","Sneezing."],"section":null,"answer":"b"},{"n":753,"q":"The following is not characteristic of allergic nasal polyposis","options":["Multiple","Do not bleed on touch","Sensitive to touch","Bilateral"],"section":null,"answer":"c"},{"n":754,"q":"Which of the following statements is incorrect? An antrochoanal polyp:","options":["Arises from maxillary sinus and grows posteriorly","Is often a unilateral condition","Often affects children and young adults","Precancerous"],"section":null,"answer":"d"},{"n":755,"q":"Nasal allergy is","options":["Ig A mediated hypersensitivity","Ig E mediated hypersensitivity","Ig G mediated hypersensitivity","Ig M mediated hypersensitivity"],"section":null,"answer":"b"},{"n":756,"q":"Desensitization as part of nasal allergy prophylaxis is used:","options":["In all cases of nasal allergy.","When the responsible allergen is known and can be avoided.","When the responsible allergen is known and cannot be avoided.","When the responsible allergen is unknown."],"section":null,"answer":"c"},{"n":758,"q":"Which of the following statements isn't correct for antrochoanal polyp?","options":["Arise from the maxillary sinus.","Bilateral.","Commoner in teen-agers.","Less common than simple nasal polyposis."],"section":null,"answer":"b"},{"n":760,"q":"The common site of inverted papilloma is:","options":["Nasal vestibule","Lateral nasal wall and middle meatus","Nasal septum","Nasopharynx"],"section":null,"answer":"b"},{"n":764,"q":"Nasal Squamous cell carcinoma is","options":["Cannot lead to oroantral fistula","Commoner in females","Commoner in the maxillary sinus","Treated only with surgery"],"section":null,"answer":"c"},{"n":766,"q":"Which of the following isn't used to confirm nasal allergy:","options":["Esinophilia in nasal secretion.","Esinophilia in blood.","Elevated serum IgE.","Elevated serum IgA."],"section":null,"answer":"d"},{"n":771,"q":"An elderly patient presents with nasal obstruction and epistaxis. Examination reveals a firm mass in the nasal cavity that bleeds easily on touch. What is the most likely diagnosis?","options":["Sinonasal carcinoma","Nasal polyp","Angiofibroma","Hemangioma"],"section":null,"answer":"a"},{"n":773,"q":"A 28-year-old female has nasal obstruction and headache. Examination reveals bilateral nasal polyposis. A CT scan reveals pan-sinusitis. What is the most common type of this polyp?","options":["Polypoid turbinate","Antrochoanal polyp","Inverted papilloma","Ethmoidal polyps"],"section":null,"answer":"d"},{"n":774,"q":"A 26-year-old man presented with bilateral nasal obstruction which is continuous and does not relieve with nasal vasoconstrictor, he also complains of snoring at night, on examination there were bilateral glistening white nasal masses which did not bleed on touch. What is the best treatment of this disease?","options":["Local steroid spray","Simple removal by Luc's forceps","Endoscopic nasal surgery","Antibiotics"],"section":null,"answer":"c"},{"n":775,"q":"A 15-year-old boy has had a gradual blockage of his left nose. Physical examination reveals atrophy of the middle turbinate and a single polyp lateral to the turbinate that occupies the entire nasal cavity. A CT scan reveals opacity of the left maxillary sinus and a homogeneous mass widening the sinus opening and extending to the naso and oropharynx. What is the most likely diagnosis?","options":["Malignant nasal polyp","Normal variation","Meningocele","Antrochoanal polyp"],"section":null,"answer":"d"},{"n":776,"q":"60 years old with a right offensive, serosangeus nasal discharge who developed right upper deep neck firm non tender, swelling has:","options":["Right maxillary carcinoma","Right acute maxillary sinusitis","Right chronic maxillary sinusitis","Right nasal foreign body"],"section":null,"answer":"a"},{"n":777,"q":"Diplopia with lateral proptosis, unilateral nasal obstruction & offensive nasal discharge in 50- year-old gentleman is most probably:","options":["Cancer maxillary sinus","Cancer frontal sinus","Cancer sphenoid sinus","Cancer ethmoid sinus"],"section":null,"answer":"d"},{"n":780,"q":"A child with recurrent sinus infections is found to have an antrochoanal polyp on imaging studies. What is the best approach for management?","options":["Observation only","Surgical excision of the polyp","Medical management with steroids","Antibiotic therapy"],"section":null,"answer":"b"}];
+const HAS_KEY = true;
+const STORE = "ent-nose-v1";
+const LETTERS = ["a","b","c","d"];
+let order = DATA.map((_,i)=>i);
+let idx = 0;
+let answers = {};   // question n -> chosen index
+let done = false;
+
+const $ = id => document.getElementById(id);
+const screen = name => {
+  ["start","quiz","result"].forEach(s => $(s).classList.toggle("on", s===name));
+  $("nav").style.display = (name==="quiz") ? "block" : "none";
+};
+
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({answers, idx, done, order})); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !s.answers) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearSaved(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+
+function answeredCount(){ return Object.keys(answers).length; }
+function correctCount(){ if(!HAS_KEY) return 0;
+  return DATA.filter(q => q.answer && answers[q.n]===LETTERS.indexOf(q.answer)).length; }
+
+function updateTop(){
+  const total = DATA.length;
+  const a = answeredCount();
+  $("bar").style.width = (100*a/total) + "%";
+  $("chip").textContent = HAS_KEY
+    ? a + "/" + total + " · " + correctCount() + " right"
+    : a + "/" + total;
+}
+
+function render(){
+  const qi = order[idx];
+  const q = DATA[qi];
+  $("qnum").textContent = "Question " + (idx+1) + " of " + DATA.length + (q.n!==idx+1 ? " · #" + q.n : "");
+  const chosen = answers[q.n];
+  const has = chosen !== undefined;
+  const ci = HAS_KEY && q.answer ? LETTERS.indexOf(q.answer) : -1;
+  $("qstate").textContent = has ? "answered" : "";
+  const sect = $("sect");
+  if(q.section){ sect.textContent = q.section; sect.style.display = "inline-block"; }
+  else { sect.style.display = "none"; }
+  $("qtext").textContent = q.q;
+
+  const box = $("opts");
+  box.innerHTML = "";
+  q.options.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + LETTERS[i] + '</span><span>' + escapeHtml(text) + '</span>';
+    if(has){
+      b.disabled = true;
+      if(i===chosen) b.classList.add("sel");
+      if(HAS_KEY){
+        if(i===ci) { b.classList.add("ok"); }
+        else if(i===chosen && i!==ci){ b.classList.add("bad"); }
+        if(i===chosen && i===ci){ b.classList.add("ok"); b.classList.remove("sel"); }
+      }
+    } else {
+      b.onclick = () => pick(q, i);
+    }
+    box.appendChild(b);
+  });
+
+  const fb = $("fb");
+  fb.className = "fb";
+  if(has){
+    if(HAS_KEY){
+      if(chosen===ci){ fb.classList.add("on","good"); fb.textContent = "Correct."; }
+      else { fb.classList.add("on","wrong"); fb.textContent = "Wrong — correct answer: " + q.answer + ") " + q.options[ci]; }
+    } else {
+      fb.classList.add("on","info"); fb.textContent = "Your answer is saved.";
+    }
+  }
+
+  $("prevBtn").disabled = idx===0;
+  $("nextBtn").textContent = (idx===DATA.length-1) ? "Finish" : "Next";
+  const remaining = DATA.length - answeredCount();
+  if(HAS_KEY && remaining>0 && idx===DATA.length-1) $("nextBtn").textContent = "Finish (" + remaining + " left)";
+  updateTop();
+}
+
+function pick(q, i){
+  if(answers[q.n]!==undefined) return;
+  answers[q.n] = i;
+  save(); render();
+}
+
+function next(){
+  if(idx < DATA.length-1){ idx++; save(); render(); window.scrollTo({top:0}); }
+  else finish();
+}
+function prev(){ if(idx>0){ idx--; save(); render(); window.scrollTo({top:0}); } }
+
+function finish(){
+  done = true; save();
+  const total = DATA.length;
+  const answered = answeredCount();
+  const correct = correctCount();
+  $("rev").innerHTML = "";
+
+  if(HAS_KEY){
+    const pct = Math.round(100*correct/total);
+    $("bigScore").textContent = pct + "%";
+    $("scoreLbl").textContent = correct + " correct out of " + total + (answered<total ? " · " + (total-answered) + " left blank" : "");
+    $("stats").innerHTML =
+      stat(correct, "correct") + stat(answered-correct, "wrong") + stat(total-answered, "blank");
+  } else {
+    $("bigScore").textContent = answered + "/" + total;
+    $("scoreLbl").textContent = "answered — this file has no answer key, so nothing is scored";
+    $("stats").innerHTML = stat(answered, "answered") + stat(total-answered, "left");
+  }
+  updateTop();
+  buildReview(false);
+  screen("result");
+  window.scrollTo({top:0});
+}
+
+function stat(v,l){ return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
+
+function buildReview(all){
+  const rev = $("rev");
+  rev.innerHTML = "";
+  const list = DATA.filter(q => all ? true : (HAS_KEY ? answers[q.n]!==LETTERS.indexOf(q.answer) : true));
+  if(!list.length){
+    rev.innerHTML = '<div class="revitem right"><div class="q">Nothing wrong. All ' + DATA.length + ' correct.</div></div>';
+    return;
+  }
+  list.forEach(q => {
+    const chosen = answers[q.n];
+    const ci = HAS_KEY && q.answer ? LETTERS.indexOf(q.answer) : -1;
+    const d = document.createElement("div");
+    d.className = "revitem";
+    if(chosen===undefined) d.classList.add("skip");
+    else if(HAS_KEY) d.classList.add(chosen===ci ? "right" : "wrong");
+    let h = '<div class="n">Question ' + q.n + '</div><div class="q">' + escapeHtml(q.q) + '</div>';
+    if(chosen===undefined){
+      h += '<div class="line na">Not answered</div>';
+    } else if(HAS_KEY){
+      h += '<div class="line you' + (chosen===ci?' ok':'') + '">Your answer: ' + LETTERS[chosen] + ") " + escapeHtml(q.options[chosen]) + '</div>';
+      if(chosen!==ci) h += '<div class="line cor">Correct: ' + q.answer + ") " + escapeHtml(q.options[ci]) + '</div>';
+    } else {
+      h += '<div class="line na">Your answer: ' + LETTERS[chosen] + ") " + escapeHtml(q.options[chosen]) + '</div>';
+    }
+    d.innerHTML = h;
+    rev.appendChild(d);
+  });
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function startFresh(){
+  answers = {}; idx = 0; done = false; order = DATA.map((_,i)=>i);
+  clearSaved(); updateTop(); render(); screen("quiz"); window.scrollTo({top:0});
+}
+
+function resume(s){
+  answers = s.answers || {}; idx = s.idx || 0; done = false;
+  if(s.order && s.order.length===DATA.length) order = s.order;
+  updateTop(); render(); screen("quiz"); window.scrollTo({top:0});
+}
+
+$("startBtn").onclick = startFresh;
+$("againBtn").onclick = startFresh;
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("reviewBtn").onclick = () => {
+  const showing = $("reviewBtn").dataset.all === "1";
+  if(showing){ $("reviewBtn").dataset.all = "0"; $("reviewBtn").textContent = "Show all questions"; buildReview(false); }
+  else { $("reviewBtn").dataset.all = "1"; $("reviewBtn").textContent = HAS_KEY ? "Show only mistakes" : "Hide list"; buildReview(true); }
+};
+
+(function init(){
+  const saved = load();
+  updateTop();
+  if(saved && Object.keys(saved.answers||{}).length){
+    $("resumeBtn").style.display = "block";
+    $("resumeBtn").textContent = "Continue — " + Object.keys(saved.answers).length + " of " + DATA.length + " answered";
+    $("resumeBtn").onclick = () => resume(saved);
+    $("startBtn").textContent = "Start over from question 1";
+  }
+  if(!HAS_KEY) $("startBtn").textContent = $("startBtn").textContent || "Start";
+  screen("start");
+})();
+</script>
+</body>
+</html>

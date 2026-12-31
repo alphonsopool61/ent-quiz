@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3d63">
+<title>Larynx and Trachea MCQs</title>
+<style>
+:root{
+  --ink:#16202c; --muted:#5b6b7c; --line:#dde3ea; --bg:#f4f6f9; --card:#fff;
+  --brand:#1f3d63; --brand-soft:#e8eef6; --ok:#1c6f47; --ok-soft:#e5f3ec;
+  --bad:#9f2536; --bad-soft:#fbe9ec; --shadow:0 1px 2px rgba(16,32,52,.06),0 6px 18px rgba(16,32,52,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:17px; line-height:1.5;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px;box-shadow:0 2px 10px rgba(16,32,52,.12);
+}
+.top .row{display:flex;align-items:center;gap:10px}
+.top .ttl{font-size:14px;font-weight:600;letter-spacing:.2px;opacity:.92;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.bar{height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .25s ease;border-radius:99px}
+.screen{display:none;padding-top:18px}
+.screen.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+h1{font-size:22px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pill{font-size:13px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 11px;font-weight:600}
+button{font-family:inherit}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:17px;font-weight:600;
+  background:var(--brand);color:#fff;margin-top:10px;cursor:pointer;min-height:52px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.note{background:#fff8e6;border:1px solid #f0e0b0;color:#6b5314;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qnum{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.4px;text-transform:uppercase}
+.sect{font-size:12.5px;font-weight:600;color:var(--muted);background:#eef1f5;border-radius:999px;padding:3px 10px;display:none;margin-bottom:10px}
+.qstate{font-size:13px;color:var(--muted)}
+.qtext{font-size:18.5px;line-height:1.45;font-weight:600;margin:0 0 16px;letter-spacing:-.1px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px;font-size:16.5px;line-height:1.4;color:var(--ink);cursor:pointer;min-height:54px}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--brand);background:#f7fafd}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;opacity:1}
+.fb{margin-top:14px;font-size:15px;font-weight:600;display:none}
+.fb.on{display:block}
+.fb.good{color:var(--ok)}
+.fb.wrong{color:var(--bad)}
+.fb.info{color:var(--muted);font-weight:500}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(244,246,249,.96);
+  backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+nav.bottom .inner{max-width:720px;margin:0 auto;padding:0 16px;display:flex;gap:10px}
+nav.bottom button{flex:1;border-radius:12px;padding:14px 10px;font-size:16px;font-weight:600;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--brand)}
+nav.bottom button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+nav.bottom button:disabled{opacity:.45}
+.score{text-align:center;padding:8px 0 4px}
+.score .big{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.score .lbl{color:var(--muted);font-size:14.5px;margin-top:4px}
+.stats{display:flex;gap:10px;margin:18px 0 6px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.rev{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.revitem{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px}
+.revitem.wrong{border-left-color:var(--bad)}
+.revitem.right{border-left-color:var(--ok)}
+.revitem.skip{border-left-color:#c9a227}
+.revitem .n{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.revitem .q{font-weight:600;margin:6px 0 10px;font-size:16px}
+.revitem .line{font-size:15px;margin-top:4px}
+.revitem .you{color:var(--bad)}
+.revitem .cor{color:var(--ok)}
+.revitem .you.ok{color:var(--ok)}
+.revitem .na{color:var(--muted)}
+footer.foot{color:var(--muted);font-size:12.5px;text-align:center;padding:22px 8px 8px}
+footer.foot .other{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+footer.foot .other a{color:var(--brand);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#e8edf3;--muted:#9aabbd;--line:#2a3746;--bg:#101821;--card:#16202b;--brand:#2a4f7d;--brand-soft:#1d2c3d;
+        --ok:#5fd39b;--ok-soft:#122a20;--bad:#ff8fa0;--bad-soft:#2c151b}
+  nav.bottom{background:rgba(16,24,33,.96)}
+  .opt{background:var(--card)}
+  .btn.ghost{background:var(--card)}
+  nav.bottom button{background:var(--card)}
+  .note{background:#2a2413;border-color:#4a3f1c;color:#e8d79a}
+  .stat{background:var(--card)}
+  .revitem{background:var(--card)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div class="ttl">Larynx &amp; Trachea</div>
+      <div class="chip" id="chip">0/92</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="screen on" id="start">
+    <div class="card">
+      <h1>Larynx and Trachea MCQs</h1>
+      <p class="sub">All 92 questions from the file, one at a time.</p>
+      <div class="meta">
+        <span class="pill">92 questions</span>
+        <span class="pill">answers from the file</span>
+      </div>
+      
+      <button class="btn" id="startBtn">Start</button>
+      <button class="btn ghost" id="resumeBtn" style="display:none">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" id="qnum">Question 1</div>
+        <div class="qstate" id="qstate"></div>
+      </div>
+      <div class="sect" id="sect"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="card">
+      <div class="score">
+        <div class="big" id="bigScore">0%</div>
+        <div class="lbl" id="scoreLbl"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <button class="btn" id="againBtn">Start over</button>
+      <button class="btn ghost" id="reviewBtn">Show all questions</button>
+    </div>
+    <div class="rev" id="rev"></div>
+  </section>
+
+  <footer class="foot">Built from ENT_Larynx_MCQs_Solved.pdf<div class="other"><a href="https://alphonsopool61.github.io/ent-quiz/ear.html">Ear</a><a href="https://alphonsopool61.github.io/ent-quiz/pharynx.html">Pharynx &amp; Esophagus</a><a href="https://alphonsopool61.github.io/ent-quiz/nose.html">Nose</a><a href="https://alphonsopool61.github.io/ent-quiz/">All quizzes</a></div></footer>
+</main>
+
+<nav class="bottom" id="nav">
+  <div class="inner">
+    <button id="prevBtn">Back</button>
+    <button id="nextBtn" class="primary">Next</button>
+  </div>
+</nav>
+
+<script>
+const DATA = [{"n":1,"q":"The primary muscle responsible for vocal cord abduction is:","options":["Lateral cricoarytenoid","Posterior cricoarytenoid","Thyroarytenoid","Cricothyroid"],"section":null,"answer":"b"},{"n":2,"q":"The nerve that innervates all intrinsic muscles of the larynx except the cricothyroid muscle is:","options":["Superior laryngeal nerve","Recurrent laryngeal nerve","Pharyngeal branch of Vagus nerve","Hypoglossal nerve"],"section":null,"answer":"b"},{"n":3,"q":"The cricothyroid muscle is innervated by:","options":["Recurrent laryngeal nerve","Inferior laryngeal nerve","External branch of superior laryngeal nerve","Glossopharyngeal nerve"],"section":null,"answer":"c"},{"n":4,"q":"Hoarseness lasting more than 2 weeks warrants evaluation for:","options":["Acute laryngitis","Vocal cord nodules","Early laryngeal cancer","Allergic reaction"],"section":null,"answer":"c"},{"n":5,"q":"A 45-year-old heavy smoker complains of persistent sore throat, hoarseness of voice, and neck mass. The probable diagnosis is:","options":["Vocal cord cysts","Acute laryngitis","Laryngeal carcinoma","Vocal cord polyp"],"section":null,"answer":"c"},{"n":6,"q":"The only abductor muscle in the larynx is:","options":["Sternothyroid muscle","Lateral cricoarytenoid muscle","Cricothyroid muscle","Posterior cricoarytenoid muscle"],"section":null,"answer":"d"},{"n":7,"q":"The left recurrent laryngeal nerve swing in the chest around:","options":["Aortic arch.","Left main bronchus.","Left ventricle.","Thoracic duct."],"section":null,"answer":"a"},{"n":8,"q":"The narrowest part in the infantile larynx is:","options":["The supraglottic area.","The subglottic area.","The pyriform fossa.","The ventricle."],"section":null,"answer":"b"},{"n":9,"q":"The following condition doesn't cause stridor:","options":["Acute epiglottitis.","Bilateral abductor paralysis.","Bilateral adductor paralysis.","Laryngoscleroma."],"section":null,"answer":"c"},{"n":10,"q":"Most important function of the larynx is","options":["Voice production","Respiratory airway","Protection of the airway","Chest fixation"],"section":null,"answer":"c"},{"n":11,"q":"The vocal folds are covered with","options":["Pseudostratified columnar ciliated epithelium","Columnar ciliated epithelium","Transitional epithelium","Non keratinized stratified squamous epithelium"],"section":null,"answer":"d"},{"n":12,"q":"The number of laryngeal cartilages is","options":["12 cartilages","3 cartilages","6 cartilages","9 cartilages"],"section":null,"answer":"d"},{"n":13,"q":"The sensory innervation of the supraglottis is by","options":["The recurrent laryngeal nerve","The external laryngeal nerve","The glossopharyngeal nerve","The internal laryngeal nerve"],"section":null,"answer":"d"},{"n":14,"q":"The part of the larynx with least lymphatic drainage is","options":["The glottis","The subglottis","The supraglottis","The ventricle"],"section":null,"answer":"a"},{"n":15,"q":"In subglottic stenosis there is","options":["Biphasic stridor","Expiratory stridor","Hoarseness of voice","Inspiratory stridor"],"section":null,"answer":"a"},{"n":16,"q":"The nerve supply of the mucosal lining of the larynx below the level of the vocal folds is","options":["External laryngeal nerve.","Glossopharyngeal nerve.","Internal laryngeal nerve.","Recurrent laryngeal nerve."],"section":null,"answer":"d"},{"n":17,"q":"A 45-year-old male smoker presents with hoarseness of voice lasting for more than three weeks. What is the most appropriate next step in management?","options":["Observation","Direct laryngoscopy","Voice rest and hydration","Intranasal corticosteroids"],"section":null,"answer":"b"},{"n":18,"q":"Laryngomalacia presents with","options":["Inspiratory stridor relieved with exertion","Biphasic stridor","Hoarse cry","Inspiratory stridor increased with exertion"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"d"},{"n":19,"q":"Which of the following isn't true for laryngomalacia?","options":["Hoarseness of voice","Inspiratory stridor that starts soon after birth","Normal cry","Omega-shaped epiglottis"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":20,"q":"A newborn presents with stridor and respiratory distress that started four months after birth. Examination reveals a high-pitched sound during inspiration. What is the most likely congenital anomaly?","options":["Laryngeal web","Laryngomalacia","Subglottic stenosis","Vocal cord paralysis"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":21,"q":"Foreign body inhalation is commonest in","options":["Larynx","Left main bronchus","Right main bronchus","Trachea"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":22,"q":"Foreign body inhalation can lead to","options":["Dullness and shift of mediastinum to opposite side","Dullness and shift of mediastinum to same side","Hyperresonance and shift of mediastinum to same side","The mediastinum is always central"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":23,"q":"Valvular obstructive emphysema occurs due to:","options":["Partial obstruction of the bronchus.","Complete obstruction of the bronchus.","When the pretrachial fascia is sutured tightly.","Injury of the pleura."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":24,"q":"3 years old boy complained of sudden acute respiratory distress, with spasmodic cough, cyanosis & acting accessory respiratory muscles is most probably due to:","options":["Acute follicular tonsillitis","Foreign body inhalation","Adenoid hypertrophy","Vocal cord nodule"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":25,"q":"T.B of the larynx mostly affects:","options":["Posterior part of the larynx","Supraglottis","Anterior part of the larynx","Subglottis"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":26,"q":"Laryngoscleroma is characterized by:","options":["Subglottic stenosis","Vocal cord paralysis","Mouth ulceration","Cervical lymph node"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":27,"q":"The site of singer's nodules is:","options":["At the epiglottis.","At the junction of the anterior 1/3 with posterior 2/3 of the vocal cords.","At the arytenoids.","At the junction of the anterior 2/3 with posterior 1/3 of the vocal cords."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":28,"q":"Syphilis of the larynx affects:","options":["The posterior part.","The middle part.","The anterior part.","The subglottic part."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":29,"q":"Painful cough & dysphagia occur in:","options":["Syphilis of larynx.","Scleroma of the larynx.","TB of the larynx.","Lupus of the larynx."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":30,"q":"The following condition doesn't cause stridor:","options":["Laryngeal diphtheria.","Acute laryngitis in adult.","Acute laryngitis in children.","Multiple laryngeal papillomata."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":31,"q":"Choose the false statement regarding leukoplakia of the larynx:","options":["It is caused by excessive smoking","It never turns malignant","It causes gradual hoarseness of voice","It is white in color."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":32,"q":"Subglottic stenosis doesn't occur in:","options":["Prolonged intubation","Cricothyroidotomy","Foreign body inhalation","High tracheostomy"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":33,"q":"Choose the false statement regarding laryngismus stridulus","options":["It is due to a calcium deficiency and laryngeal irritation by postnasal discharge of adenoids","Occurs in undernourished rickety young children","Associated with carpo-pedal spasm","Means daytime stridor caused by active spasm of the glottis"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"d"},{"n":34,"q":"The following is precancerous laryngeal lesion","options":["Singer's nodes","Laryngeal polyps","leukoplakia","Laryngeal scleroma"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":35,"q":"The following statement isn't true for acute laryngitis in children","options":["Hoarseness of voice is a manifestation of the condition","It leads to rapidly progressive, and potentially fatal bi-phasic stridor","Laryngeal examination reveals hyperemia and edema of the laryngeal mucosa especially the supraglottis","Usually starts as acute rhino-pharyngitis that descends to involve the larynx"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":36,"q":"Stridor in acute epiglottitis is","options":["Bi-phasic","Expiratory","Inspiratory","Not a manifestation of the disease"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":37,"q":"A case of sudden airway obstruction in a child with fever and sore throat shows a swollen, cherry red epiglottis. On lateral neck X-ray thumb sign is noticed. Diagnosis is:","options":["Laryngeal carcinoma","Epiglottitis","Vocal cord paralysis","Laryngitis"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":38,"q":"The causative organism in acute epiglottitis is","options":["Haemophilus influenzae type A","Haemophilus influenzae type B","Strept. haemolyticus","Strept. peumoniae"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":39,"q":"The following condition doesn't lead to severe painful swallowing so that the patient is unable to swallow his own saliva (drooling)","options":["Acute epiglottitis","Faucial diphtheria","Acute retrophayngeal abscess","Peritonsillar abscess (quinzy)"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"b"},{"n":40,"q":"Thumb sign in plain radiography of the neck is characteristic of","options":["Acute epiglottitis","Acute laryngitis in adults","Acute laryngitis in children","Cancer larynx"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":41,"q":"Singer's nodules occur","options":["At the anterior end of the vocal folds","At the junction of the anterior 2/3 and posterior 1/3 of the vocal folds","At the middle of the membranous vocal folds","At the posterior end of the vocal folds"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":42,"q":"Which of the following statements is incorrect? Singer's nodules:","options":["Are commoner in males","Usually affect teachers","Affect the middle of membranous vocal folds","Are usually bilateral"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":43,"q":"Which of the following statements is incorrect? Laryngeal polyp:","options":["Is common in men","Commoner in smokers","Is usually bilateral","Smoking is a predisposing factor"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":44,"q":"Laryngoscleraoma can lead to","options":["Biphasic stridor is the main symptom","Cough","Granulation tissues in the supraglottic region","Pain in the throat"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":45,"q":"Which type of acute laryngitis may present with painful swallowing?","options":["Acute epiglottitis","Acute laryngitis in adults","Acute laryngitis in children (false croup)","Acute laryngo-tacheo-bronchitis (true croup)"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":46,"q":"The following statement is true for vocal nodules","options":["Located in middle of membranous vocal folds","Micro-laryngeal excision by laser or surgical instruments is the treatment of choice","Occur in voice non-professionals","Sometimes bilateral"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":47,"q":"Steeple sign is a radiological sign usually found in","options":["Epiglottitis.","Esophagitis.","Laryngitis.","Laryngotracheitis."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"d"},{"n":48,"q":"30 years old female suffering from bilateral nasal obstruction, crusty nose, hoarseness of voice & stridor. The most probable cause is:","options":["Allergic rhinitis.","Vasomotor rhinitis.","Scleroma.","Acute rhinosinusitis."],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"c"},{"n":49,"q":"A 30-year-old teacher woman presented with hoarseness of voice of 3 months duration, on examination there was bilateral small projections from the edge of vocal folds at the junction of the anterior third and posterior two thirds. What is your diagnosis?","options":["Vocal nodules","Vocal polyps","Vocal papilloma","Vocal papillomata"],"section":"Congenital, Traumatic and Inflammatory Conditions","answer":"a"},{"n":50,"q":"Early glottic carcinoma is best treated by:","options":["Radiotherapy","Total laryngectomy","Antibiotics","Cryosurgery"],"section":"Neoplastic Conditions","answer":"a"},{"n":51,"q":"Which is false about laryngeal carcinoma:","options":["Commoner in males.","The commonest type is squamous cell carcinoma.","Is predisposed by smoking.","The commonest region to be involved is below the vocal folds."],"section":"Neoplastic Conditions","answer":"d"},{"n":52,"q":"In multiple laryngeal papillomata, the following isn't true:","options":["Occurs in children","Affects only the glottic area","Recurrence is common","Best treated by laser surgery"],"section":"Neoplastic Conditions","answer":"b"},{"n":53,"q":"Single laryngeal papilloma is:","options":["Locally malignant lesion.","Malignant lesion.","Precancerous.","Caused by HBV."],"section":"Neoplastic Conditions","answer":"c"},{"n":54,"q":"Single laryngeal papilloma occurs in:","options":["Adults.","Children.","Both of them.","Neither of them."],"section":"Neoplastic Conditions","answer":"a"},{"n":55,"q":"Earliest symptom in supraglottic carcinoma is","options":["Metastatic cervical LN due to rich lymphatic supply","Hoarseness of voice","Stridor","Vague discomfort in the throat"],"section":"Neoplastic Conditions","answer":"d"},{"n":56,"q":"Smoking isn't an etiology in","options":["Cancer larynx","Laryngeal nodules","Laryngeal papilloma","Laryngeal polyps"],"section":"Neoplastic Conditions","answer":"b"},{"n":57,"q":"The following isn't a precancerous for cancer larynx","options":["Leucoplakia","Laryngeal keratosis","Multiple laryngeal papillomata","Single adult papilloma"],"section":"Neoplastic Conditions","answer":"c"},{"n":58,"q":"Which of the following statements is incorrect? Multiple papillomata of the larynx:","options":["Are common in children","Do not turn malignant","Recurrence is rare","Best is prevention by caesarean section delivery of infected mothers"],"section":"Neoplastic Conditions","answer":"c"},{"n":59,"q":"The following is precancerous laryngeal lesion:","options":["Singer's node","Laryngeal polyp","Leucoplakia","Laryngoscleroma"],"section":"Neoplastic Conditions","answer":"c"},{"n":60,"q":"The following isn't characteristic for adult laryngeal papilloma:","options":["Precancerous","True benign neoplasm","Unilateral","Usually presents with stridor"],"section":"Neoplastic Conditions","answer":"d"},{"n":61,"q":"The earliest symptom of glottic carcinoma is usually:","options":["Dysphagia","Pain","Hoarseness","Neck mass"],"section":"Neoplastic Conditions","answer":"c"},{"n":62,"q":"Which of the following locations of cancer larynx has the best prognosis?","options":["Epiglottis","Glottic","Subglottic","Supraglottic"],"section":"Neoplastic Conditions","answer":"b"},{"n":63,"q":"Which of the following is a criterion of adult laryngeal papilloma?","options":["Occurs in the posterior 1/3 of the vocal fold","Precancerous","Recurrence is common","The commonest presenting symptom is stridor"],"section":"Neoplastic Conditions","answer":"b"},{"n":64,"q":"Persistent hoarseness of voice in adult smoker male should be considered as……………… until proved otherwise","options":["Cancer larynx","Laryngitis","Laryngoscleroma","Laryngeal web"],"section":"Neoplastic Conditions","answer":"a"},{"n":65,"q":"Juvenile laryngeal papillomatosis is treated by","options":["Total laryngectomy","Radiotherapy","Partial laryngectomy","Laser surgery and antiviral drugs"],"section":"Neoplastic Conditions","answer":"d"},{"n":66,"q":"Better prognosis in cancer larynx is expected in","options":["Supraglottic carcinoma","Glottic carcinoma","Subglottic carcinoma","Transglottic carcinoma"],"section":"Neoplastic Conditions","answer":"b"},{"n":67,"q":"Which of the following is least likely to cause right vocal cord paralysis?","options":["Aortic aneurysm","Apical pulmonary TB","Bronchogenic carcinoma","Hashimoto's thyroiditis"],"section":"Laryngeal Paralysis","answer":"a"},{"n":68,"q":"The most common cause of unilateral vocal cord paralysis is:","options":["Thyroid surgery injury","Idiopathic","Trauma to neck","Laryngeal infection"],"section":"Laryngeal Paralysis","answer":"a"},{"n":69,"q":"A patient post-thyroidectomy develops hoarseness and breathy voice. What is the most likely cause?","options":["Recurrent laryngeal nerve injury","Superior laryngeal nerve injury","Laryngeal edema","Vocal cord cyst"],"section":"Laryngeal Paralysis","answer":"a"},{"n":70,"q":"The major problem of adductor vocal cord paralysis is","options":["Hoarseness of voice","Dyspnea","Inspiratory stridor","Aspiration"],"section":"Laryngeal Paralysis","answer":"d"},{"n":71,"q":"Paralysis of recurrent laryngeal nerve doesn't affect function of:","options":["Thyroarytenoid","Vocalis","Cricothyroid","Lateral cricoarytenoid"],"section":"Laryngeal Paralysis","answer":"c"},{"n":72,"q":"Bilateral abductor paralysis is presented with","options":["Aphonia","Hoarseness of voice","Mild dyspnea on exertion","Stridor"],"section":"Laryngeal Paralysis","answer":"d"},{"n":73,"q":"Examination of the chest is more important in","options":["Fixed left vocal cord","Fixed right vocal cord","Laryngemalacia","Singer's nodules"],"section":"Laryngeal Paralysis","answer":"a"},{"n":74,"q":"Aphonia is a manifestation of","options":["Bilateral laryngeal abductor paralysis","Bilateral laryngeal adductor paralysis","Unilateral laryngeal abductor paralysis","Unilateral laryngeal adductor paralysis"],"section":"Laryngeal Paralysis","answer":"b"},{"n":75,"q":"External arytenoidectomy (Woodman's operation) is used for management of","options":["Bilateral laryngeal abductor paralysis","Bilateral laryngeal adductor paralysis","Unilateral laryngeal abductor paralysis","Unilateral laryngeal adductor paralysis"],"section":"Laryngeal Paralysis","answer":"a"},{"n":76,"q":"Examination of the chest is more important in:","options":["Fixed right vocal cord","Fixed left vocal cord","Singer's nodules","Laryngomalacia"],"section":"Laryngeal Paralysis","answer":"b"},{"n":77,"q":"On tracheostomy, apnea developed after incising the trachea is due to:","options":["Sudden wash of CO2 in the trachea","Sudden release of the pressure in the trachea","Reflex vagal stimulation","None of the above"],"section":"Tracheostomy","answer":"a"},{"n":78,"q":"Acute pulmonary edema occurring on opening of the trachea during tracheostomy is due to:","options":["Sudden drop of pressure in the tracheobronchial tree and lungs","Sudden wash of carbon dioxide","Injury of the esophagus","None of the above"],"section":"Tracheostomy","answer":"a"},{"n":79,"q":"Apnea immediately after tracheostomy is treated by:","options":["Multiple skin incisions","Inhalation of oxygen","Temporary closure of the tracheostomy opening","Intubation"],"section":"Tracheostomy","answer":"c"},{"n":80,"q":"Apnea immediately after opening the trachea is due to:","options":["Rise of the blood carbon dioxide level.","Rise of the blood O2 level.","Wash of the blood carbon dioxide level.","Sudden relief of pressure."],"section":"Tracheostomy","answer":"c"},{"n":81,"q":"Surgical emphysema after tracheostomy occurs due to:","options":["When small tube is used, and a wide opening made in the trachea.","Injury of the pleura.","None of them.","Both of them."],"section":"Tracheostomy","answer":"a"},{"n":82,"q":"Pneumothorax after tracheotomy occurs due to:","options":["When the pretrachial fascia is sutured tightly.","Injury of the pleura.","None of them.","Both of them."],"section":"Tracheostomy","answer":"b"},{"n":83,"q":"Dyspnea, crepitation, and expectoration of large amount of frothy stained sputum after tracheostomy is suspected of:","options":["Pneumothorax.","Acute pulmonary edema.","Mediastinal emphysema.","When the pretrachial fascia is sutured tightly"],"section":"Tracheostomy","answer":"b"},{"n":84,"q":"If the indication for opening an airway is permanent, the best is to perform:","options":["Cricothyroidotomy","Percutaneous tracheotomy","Tracheotomy","Tracheostomy"],"section":"Tracheostomy","answer":"d"},{"n":85,"q":"Which of the following disorders isn't indication for tracheostomy:","options":["Bilateral abductor paralysis","Singer's nodules","Diphtheritic laryngitis","Foreign body inhalation"],"section":"Tracheostomy","answer":"b"},{"n":86,"q":"Which of the following statements is incorrect? Tracheostomy:","options":["Is an opening in the cervical trachea","Is done in intensive care unit for repeated suction in coma patients","Some tracheostomy tubes are fenestrated to permit vocalization","Apnea isn't a complication"],"section":"Tracheostomy","answer":"d"},{"n":87,"q":"Tracheostomy may be needed in patients with","options":["Bilateral laryngeal abductor paralysis","Bilateral laryngeal adductor paralysis","Unilateral laryngeal abductor paralysis","Unilateral laryngeal adductor paralysis"],"section":"Tracheostomy","answer":"a"},{"n":88,"q":"Disadvantages of high tracheostomy include","options":["May lead to subglottic stenosis","The neck soft tissue can obstruct the stoma of tracheostomy during tube changing","The trachea is deeper so the operation longer and can't be done in emergency","The tracheostomy tube may be inserted anterior to the trachea during changing"],"section":"Tracheostomy","answer":"a"},{"n":89,"q":"Surgical emphysema after tracheostomy is corrected by:","options":["Taking more stitches of the wound","Cold compresses","Widening of the wound by removal of some stitches","Antihistaminic intake"],"section":"Tracheostomy","answer":"c"},{"n":90,"q":"In critical respiratory obstruction situations, the best procedure to be done is","options":["Cricothyroidotomy.","Open tracheostomy.","Open tracheotomy.","Percutaneous tracheotomy."],"section":"Tracheostomy","answer":"a"},{"n":91,"q":"In open tracheostomy, tracheal incision is done at","options":["Cricothyroid membrane.","First and second tracheal rings.","Third and fourth tracheal rings.","Sixth and seventh tracheal rings."],"section":"Tracheostomy","answer":"c"},{"n":92,"q":"A tracheostomized patient in the ward, developed sudden complete blockage of the tube. Which of the following is best next step in the management?","options":["Immediate removal of the tracheostomy tube","Suction of tube with sodium bicarbonate","Suction of tube with saline","Jet ventilation b a d b b b b a c c c a c c a c c b d c d b b a a c c b b d c b c c c d c c d b d c c d d b b a d b b a a b a c a a d a d c b c b a a a d c a a a a b a d c a c b d d a c a b a b a a a"],"section":"Tracheostomy","answer":"a"}];
+const HAS_KEY = true;
+const STORE = "ent-larynx-v1";
+const LETTERS = ["a","b","c","d"];
+let order = DATA.map((_,i)=>i);
+let idx = 0;
+let answers = {};   // question n -> chosen index
+let done = false;
+
+const $ = id => document.getElementById(id);
+const screen = name => {
+  ["start","quiz","result"].forEach(s => $(s).classList.toggle("on", s===name));
+  $("nav").style.display = (name==="quiz") ? "block" : "none";
+};
+
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({answers, idx, done, order})); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !s.answers) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearSaved(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+
+function answeredCount(){ return Object.keys(answers).length; }
+function correctCount(){ if(!HAS_KEY) return 0;
+  return DATA.filter(q => q.answer && answers[q.n]===LETTERS.indexOf(q.answer)).length; }
+
+function updateTop(){
+  const total = DATA.length;
+  const a = answeredCount();
+  $("bar").style.width = (100*a/total) + "%";
+  $("chip").textContent = HAS_KEY
+    ? a + "/" + total + " · " + correctCount() + " right"
+    : a + "/" + total;
+}
+
+function render(){
+  const qi = order[idx];
+  const q = DATA[qi];
+  $("qnum").textContent = "Question " + (idx+1) + " of " + DATA.length + (q.n!==idx+1 ? " · #" + q.n : "");
+  const chosen = answers[q.n];
+  const has = chosen !== undefined;
+  const ci = HAS_KEY && q.answer ? LETTERS.indexOf(q.answer) : -1;
+  $("qstate").textContent = has ? "answered" : "";
+  const sect = $("sect");
+  if(q.section){ sect.textContent = q.section; sect.style.display = "inline-block"; }
+  else { sect.style.display = "none"; }
+  $("qtext").textContent = q.q;
+
+  const box = $("opts");
+  box.innerHTML = "";
+  q.options.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + LETTERS[i] + '</span><span>' + escapeHtml(text) + '</span>';
+    if(has){
+      b.disabled = true;
+      if(i===chosen) b.classList.add("sel");
+      if(HAS_KEY){
+        if(i===ci) { b.classList.add("ok"); }
+        else if(i===chosen && i!==ci){ b.classList.add("bad"); }
+        if(i===chosen && i===ci){ b.classList.add("ok"); b.classList.remove("sel"); }
+      }
+    } else {
+      b.onclick = () => pick(q, i);
+    }
+    box.appendChild(b);
+  });
+
+  const fb = $("fb");
+  fb.className = "fb";
+  if(has){
+    if(HAS_KEY){
+      if(chosen===ci){ fb.classList.add("on","good"); fb.textContent = "Correct."; }
+      else { fb.classList.add("on","wrong"); fb.textContent = "Wrong — correct answer: " + q.answer + ") " + q.options[ci]; }
+    } else {
+      fb.classList.add("on","info"); fb.textContent = "Your answer is saved.";
+    }
+  }
+
+  $("prevBtn").disabled = idx===0;
+  $("nextBtn").textContent = (idx===DATA.length-1) ? "Finish" : "Next";
+  const remaining = DATA.length - answeredCount();
+  if(HAS_KEY && remaining>0 && idx===DATA.length-1) $("nextBtn").textContent = "Finish (" + remaining + " left)";
+  updateTop();
+}
+
+function pick(q, i){
+  if(answers[q.n]!==undefined) return;
+  answers[q.n] = i;
+  save(); render();
+}
+
+function next(){
+  if(idx < DATA.length-1){ idx++; save(); render(); window.scrollTo({top:0}); }
+  else finish();
+}
+function prev(){ if(idx>0){ idx--; save(); render(); window.scrollTo({top:0}); } }
+
+function finish(){
+  done = true; save();
+  const total = DATA.length;
+  const answered = answeredCount();
+  const correct = correctCount();
+  $("rev").innerHTML = "";
+
+  if(HAS_KEY){
+    const pct = Math.round(100*correct/total);
+    $("bigScore").textContent = pct + "%";
+    $("scoreLbl").textContent = correct + " correct out of " + total + (answered<total ? " · " + (total-answered) + " left blank" : "");
+    $("stats").innerHTML =
+      stat(correct, "correct") + stat(answered-correct, "wrong") + stat(total-answered, "blank");
+  } else {
+    $("bigScore").textContent = answered + "/" + total;
+    $("scoreLbl").textContent = "answered — this file has no answer key, so nothing is scored";
+    $("stats").innerHTML = stat(answered, "answered") + stat(total-answered, "left");
+  }
+  updateTop();
+  buildReview(false);
+  screen("result");
+  window.scrollTo({top:0});
+}
+
+function stat(v,l){ return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
+
+function buildReview(all){
+  const rev = $("rev");
+  rev.innerHTML = "";
+  const list = DATA.filter(q => all ? true : (HAS_KEY ? answers[q.n]!==LETTERS.indexOf(q.answer) : true));
+  if(!list.length){
+    rev.innerHTML = '<div class="revitem right"><div class="q">Nothing wrong. All ' + DATA.length + ' correct.</div></div>';
+    return;
+  }
+  list.forEach(q => {
+    const chosen = answers[q.n];
+    const ci = HAS_KEY && q.answer ? LETTERS.indexOf(q.answer) : -1;
+    const d = document.createElement("div");
+    d.className = "revitem";
+    if(chosen===undefined) d.classList.add("skip");
+    else if(HAS_KEY) d.classList.add(chosen===ci ? "right" : "wrong");
+    let h = '<div class="n">Question ' + q.n + '</div><div class="q">' + escapeHtml(q.q) + '</div>';
+    if(chosen===undefined){
+      h += '<div class="line na">Not answered</div>';
+    } else if(HAS_KEY){
+      h += '<div class="line you' + (chosen===ci?' ok':'') + '">Your answer: ' + LETTERS[chosen] + ") " + escapeHtml(q.options[chosen]) + '</div>';
+      if(chosen!==ci) h += '<div class="line cor">Correct: ' + q.answer + ") " + escapeHtml(q.options[ci]) + '</div>';
+    } else {
+      h += '<div class="line na">Your answer: ' + LETTERS[chosen] + ") " + escapeHtml(q.options[chosen]) + '</div>';
+    }
+    d.innerHTML = h;
+    rev.appendChild(d);
+  });
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function startFresh(){
+  answers = {}; idx = 0; done = false; order = DATA.map((_,i)=>i);
+  clearSaved(); updateTop(); render(); screen("quiz"); window.scrollTo({top:0});
+}
+
+function resume(s){
+  answers = s.answers || {}; idx = s.idx || 0; done = false;
+  if(s.order && s.order.length===DATA.length) order = s.order;
+  updateTop(); render(); screen("quiz"); window.scrollTo({top:0});
+}
+
+$("startBtn").onclick = startFresh;
+$("againBtn").onclick = startFresh;
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("reviewBtn").onclick = () => {
+  const showing = $("reviewBtn").dataset.all === "1";
+  if(showing){ $("reviewBtn").dataset.all = "0"; $("reviewBtn").textContent = "Show all questions"; buildReview(false); }
+  else { $("reviewBtn").dataset.all = "1"; $("reviewBtn").textContent = HAS_KEY ? "Show only mistakes" : "Hide list"; buildReview(true); }
+};
+
+(function init(){
+  const saved = load();
+  updateTop();
+  if(saved && Object.keys(saved.answers||{}).length){
+    $("resumeBtn").style.display = "block";
+    $("resumeBtn").textContent = "Continue — " + Object.keys(saved.answers).length + " of " + DATA.length + " answered";
+    $("resumeBtn").onclick = () => resume(saved);
+    $("startBtn").textContent = "Start over from question 1";
+  }
+  if(!HAS_KEY) $("startBtn").textContent = $("startBtn").textContent || "Start";
+  screen("start");
+})();
+</script>
+</body>
+</html>

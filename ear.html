@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3d63">
+<title>Ear MCQs</title>
+<style>
+:root{
+  --ink:#16202c; --muted:#5b6b7c; --line:#dde3ea; --bg:#f4f6f9; --card:#fff;
+  --brand:#1f3d63; --brand-soft:#e8eef6; --ok:#1c6f47; --ok-soft:#e5f3ec;
+  --bad:#9f2536; --bad-soft:#fbe9ec; --shadow:0 1px 2px rgba(16,32,52,.06),0 6px 18px rgba(16,32,52,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:17px; line-height:1.5;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{
+  position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px;box-shadow:0 2px 10px rgba(16,32,52,.12);
+}
+.top .row{display:flex;align-items:center;gap:10px}
+.top .ttl{font-size:14px;font-weight:600;letter-spacing:.2px;opacity:.92;flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.bar{height:4px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .25s ease;border-radius:99px}
+.screen{display:none;padding-top:18px}
+.screen.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+h1{font-size:22px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pill{font-size:13px;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 11px;font-weight:600}
+button{font-family:inherit}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:17px;font-weight:600;
+  background:var(--brand);color:#fff;margin-top:10px;cursor:pointer;min-height:52px}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.note{background:#fff8e6;border:1px solid #f0e0b0;color:#6b5314;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qnum{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.4px;text-transform:uppercase}
+.sect{font-size:12.5px;font-weight:600;color:var(--muted);background:#eef1f5;border-radius:999px;padding:3px 10px;display:none;margin-bottom:10px}
+.qstate{font-size:13px;color:var(--muted)}
+.qtext{font-size:18.5px;line-height:1.45;font-weight:600;margin:0 0 16px;letter-spacing:-.1px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px;font-size:16.5px;line-height:1.4;color:var(--ink);cursor:pointer;min-height:54px}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+  font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt.sel{border-color:var(--brand);background:#f7fafd}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;opacity:1}
+.fb{margin-top:14px;font-size:15px;font-weight:600;display:none}
+.fb.on{display:block}
+.fb.good{color:var(--ok)}
+.fb.wrong{color:var(--bad)}
+.fb.info{color:var(--muted);font-weight:500}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(244,246,249,.96);
+  backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+nav.bottom .inner{max-width:720px;margin:0 auto;padding:0 16px;display:flex;gap:10px}
+nav.bottom button{flex:1;border-radius:12px;padding:14px 10px;font-size:16px;font-weight:600;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--brand)}
+nav.bottom button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+nav.bottom button:disabled{opacity:.45}
+.score{text-align:center;padding:8px 0 4px}
+.score .big{font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.score .lbl{color:var(--muted);font-size:14.5px;margin-top:4px}
+.stats{display:flex;gap:10px;margin:18px 0 6px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.rev{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.revitem{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px}
+.revitem.wrong{border-left-color:var(--bad)}
+.revitem.right{border-left-color:var(--ok)}
+.revitem.skip{border-left-color:#c9a227}
+.revitem .n{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.revitem .q{font-weight:600;margin:6px 0 10px;font-size:16px}
+.revitem .line{font-size:15px;margin-top:4px}
+.revitem .you{color:var(--bad)}
+.revitem .cor{color:var(--ok)}
+.revitem .you.ok{color:var(--ok)}
+.revitem .na{color:var(--muted)}
+footer.foot{color:var(--muted);font-size:12.5px;text-align:center;padding:22px 8px 8px}
+footer.foot .other{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+footer.foot .other a{color:var(--brand);text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+@media (prefers-color-scheme: dark){
+  :root{--ink:#e8edf3;--muted:#9aabbd;--line:#2a3746;--bg:#101821;--card:#16202b;--brand:#2a4f7d;--brand-soft:#1d2c3d;
+        --ok:#5fd39b;--ok-soft:#122a20;--bad:#ff8fa0;--bad-soft:#2c151b}
+  nav.bottom{background:rgba(16,24,33,.96)}
+  .opt{background:var(--card)}
+  .btn.ghost{background:var(--card)}
+  nav.bottom button{background:var(--card)}
+  .note{background:#2a2413;border-color:#4a3f1c;color:#e8d79a}
+  .stat{background:var(--card)}
+  .revitem{background:var(--card)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div class="ttl">Ear MCQs</div>
+      <div class="chip" id="chip">0/235</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="screen on" id="start">
+    <div class="card">
+      <h1>Ear MCQs</h1>
+      <p class="sub">All 235 questions from the file, one at a time.</p>
+      <div class="meta">
+        <span class="pill">235 questions</span>
+        <span class="pill">answers from the file</span>
+      </div>
+      
+      <button class="btn" id="startBtn">Start</button>
+      <button class="btn ghost" id="resumeBtn" style="display:none">Continue</button>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="card">
+      <div class="qhead">
+        <div class="qnum" id="qnum">Question 1</div>
+        <div class="qstate" id="qstate"></div>
+      </div>
+      <div class="sect" id="sect"></div>
+      <p class="qtext" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="card">
+      <div class="score">
+        <div class="big" id="bigScore">0%</div>
+        <div class="lbl" id="scoreLbl"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <button class="btn" id="againBtn">Start over</button>
+      <button class="btn ghost" id="reviewBtn">Show all questions</button>
+    </div>
+    <div class="rev" id="rev"></div>
+  </section>
+
+  <footer class="foot">Built from ENT_Ear_MCQs_All_Solved.pdf<div class="other"><a href="https://alphonsopool61.github.io/ent-quiz/larynx.html">Larynx</a><a href="https://alphonsopool61.github.io/ent-quiz/pharynx.html">Pharynx &amp; Esophagus</a><a href="https://alphonsopool61.github.io/ent-quiz/nose.html">Nose</a><a href="https://alphonsopool61.github.io/ent-quiz/">All quizzes</a></div></footer>
+</main>
+
+<nav class="bottom" id="nav">
+  <div class="inner">
+    <button id="prevBtn">Back</button>
+    <button id="nextBtn" class="primary">Next</button>
+  </div>
+</nav>
+
+<script>
+const DATA = [{"n":1,"q":"The following isn’t an anatomic feature of the auricle:","options":["Helix","Tragus","Concha","Antrum"],"section":null,"answer":"d"},{"n":2,"q":"The auriculotemporal nerve","options":["Supplies the skin of the upper 2/3 of the lateral surface of the auricle","Is a branch of maxillary nerve","Supplies the middle ear mucosa through the tympanic plexus","None of the above"],"section":null,"answer":"a"},{"n":3,"q":"The lobule of the ear has its sensory innervation from:","options":["Great auricular nerve","Auriculotemporal nerve","Arnold branch of vagus","Facial nerve"],"section":null,"answer":"a"},{"n":4,"q":"In the adult, the Eustachian tube is approximately the following length:","options":["30 mm","24 mm","36 mm","45 mm"],"section":null,"answer":"c"},{"n":5,"q":"The mastoid process is","options":["Part of parietal bone of skull","Part of sphenoid bone","Part of temporal bone of skull","Separate bone"],"section":null,"answer":"c"},{"n":6,"q":"The most dangerous type of mastoid is:","options":["Pneumatic mastoid","Sclerotic mastoid","Diploeic mastoid","Mixed type"],"section":null,"answer":"c"},{"n":7,"q":"The longest of the external auditory canal is the","options":["Anterior and inferior walls","Floor","Posterior and superior walls","Roof"],"section":null,"answer":"a"},{"n":8,"q":"The facial nerve does not supply the","options":["Secretomotor for the submandibular salivary gland","Stapedius muscle","Taste sense of the ipsilateral anterior 2/3 of the tongue","Tensor tympani muscle"],"section":null,"answer":"d"},{"n":9,"q":"Pars tensa is formed of","options":["Fibrocartilage","Four layers","Three layers","Two layers"],"section":null,"answer":"c"},{"n":10,"q":"The fenestra cochleae is closed in life by","options":["Footplate of stapes","Neck of malleus","Secondary tympanic membrane","Short process of incus"],"section":null,"answer":"c"},{"n":11,"q":"The fenestra vestibuli is closed in life by","options":["Footplate of stapes","Neck of malleus","Secondary tympanic membrane","Short process of incus"],"section":null,"answer":"a"},{"n":12,"q":"The sensory end-organ of the semicircular canal is:","options":["The organ of Corti","The macula","The crista","None of the above"],"section":null,"answer":"c"},{"n":13,"q":"MacEwen’s triangle lies","options":["Inferior to the external auditory canal","Posterior to the external auditory canal","Posterosuperior to the external auditory canal","Superior to the external auditory canal"],"section":null,"answer":"c"},{"n":14,"q":"The tensor tympani muscle is innervated by","options":["10th cranial nerve","5th cranial nerve","7th cranial nerve","9th cranial nerve"],"section":null,"answer":"b"},{"n":15,"q":"The overall amplification of the middle ear is","options":["17 times","22 times","1.3 times","25 times"],"section":null,"answer":"b"},{"n":16,"q":"Compared to the adult Eustachian tube; the infantile Eustachian tube is","options":["Shorter narrower and more horizontal","Shorter narrower and more vertical","Shorter wider and more horizontal","Shorter wider and more vertical"],"section":null,"answer":"c"},{"n":17,"q":"Middle ear cleft does not include the","options":["Eustachian tube","Lateral surface of the tympanic membrane","Mastoid ear cells","Middle ear cavity"],"section":null,"answer":"b"},{"n":18,"q":"The nerve supply of the tympanic cavity is","options":["Auriculotemporal branch of the mandibular division of trigeminal nerve","The auricular branch of vagus (Arnold’s nerve)","The tympanic branch of glossopharyngeal nerve (nerve of Jackobson)","The facial nerve"],"section":null,"answer":"c"},{"n":19,"q":"The following isn’t a cause of conductive hearing loss","options":["Otitis media with effusion","Bullous myringitis","Cochlear otosclerosis","Tympanic membrane perforation"],"section":null,"answer":"c"},{"n":20,"q":"The nerves supplying of the tympanic membrane do not include the","options":["Auriculotemporal nerve of trigeminal","The greater auricular nerve","The glossopharyngeal nerve","The auricular branch of vagus nerve"],"section":null,"answer":"b"},{"n":21,"q":"The nerve supply of the tympanic cavity is","options":["Auriculotemporal branch of the mandibular division of trigeminal nerve","The auricular branch of vagus (Arnold’s nerve)","The tympanic branch of glossopharyngeal nerve (nerve of Jackobson)","The facial nerve"],"section":null,"answer":"c"},{"n":22,"q":"The function of the middle ear muscles is","options":["Maintenance of balance","Movement of the ossicles","Opening of the Eustachian tube","Protection of the inner ear from the harmful effect of loud sounds"],"section":null,"answer":"d"},{"n":23,"q":"The following area of the auricle is devoid of cartilage:","options":["Antihelix","Helix","Incisura terminalis","Tragus"],"section":null,"answer":"c"},{"n":24,"q":"The bony part of the external auditory canal","options":["Forms the outer 2/3 of the external auditory canal","Has fissures of Santorini in it","Is 16 mm in length","Its skin lining contains hair follicles"],"section":null,"answer":"c"},{"n":25,"q":"The vertical segment of the facial nerve is related to the","options":["Anterior wall of the middle ear cavity","Floor of the middle ear cavity","Posterior wall of the middle ear cavity","Roof of the middle ear cavity"],"section":null,"answer":"c"},{"n":26,"q":"Hair follicles are present in external auditory canal in","options":["Its bony part","Its cartilaginous part","Entire length","Isthmus"],"section":null,"answer":"b"},{"n":27,"q":"An area in the auricle devoid of cartilage is","options":["The antihelix","The helix","The incisura terminalis","The tragus"],"section":null,"answer":"c"},{"n":28,"q":"Fissures of Santorini are present in the","options":["Cricoid cartilage","External auditory canal cartilage","Septal cartilage","Thyroid cartilage"],"section":null,"answer":"b"},{"n":29,"q":"The Eustachian Tube","options":["Connects the middle ear cavity with the nasopharynx","Is 24 mm in length","Is directed downward forwards and laterally","Opens actively by the tensor tympani muscle"],"section":null,"answer":"a"},{"n":30,"q":"The leaver ratio is responsible for amplification of sound by","options":["1.3 times","2 times","17 times","22 times"],"section":null,"answer":"a"},{"n":31,"q":"Rinne test","options":["Is negative in moderate sensorineural hearing loss","Is negative in normal hearing","Is negative in stapes fixation","Is positive in tympanic membrane perforation"],"section":null,"answer":"c"},{"n":32,"q":"Rinne test in sensorineural hearing loss shows:","options":["Air conduction > bone conduction","Bone conduction > air conduction","No response","Equal conduction"],"section":null,"answer":"a"},{"n":33,"q":"A patient with unilateral hearing loss and tinnitus has a negative Rinne test on the affected side. What type of hearing loss is present?","options":["Sensorineural","Conductive","Mixed","Central"],"section":null,"answer":"b"},{"n":34,"q":"Weber’s test in unilateral sensorineural deafness is lateralized to:","options":["The diseased ear","The sound ear","Both ears","Zygoma"],"section":null,"answer":"b"},{"n":35,"q":"Rinne’s test positive means that:","options":["Air conduction is better than bone conduction","Bone conduction is better than air conduction","Bone is equal to air conduction","Cholesteatoma"],"section":null,"answer":"a"},{"n":36,"q":"Fistula sign may be positive in:","options":["Central drum perforation","Atelectatic drum","Cholesteatoma","Otosclerosis"],"section":null,"answer":"c"},{"n":37,"q":"Weber’s test in unilateral conductive deafness is lateralized to:","options":["The sound ear","The diseased ear","Both ears","Zygoma"],"section":null,"answer":"b"},{"n":38,"q":"In Weber's test:","options":["In conductive hearing loss, sound is heard better in the diseased ear.","In conductive hearing loss, sound is heard better in the healthy ear.","In sensorineural hearing loss, sound is central.","In sensorineural hearing loss, sound is heard better in the diseased ear."],"section":null,"answer":"a"},{"n":39,"q":"In which condition would you expect to find reduced positive Rinne test result?","options":["Sensorineural hearing loss","Conductive hearing loss","Mixed hearing loss","Normal hearing"],"section":null,"answer":"a"},{"n":40,"q":"Type B tympnogram is an indication of:","options":["Stapes fixation","Eustachian tube dysfunction","Fluid in the middle ear","Auditory ossicle disruption"],"section":null,"answer":"c"},{"n":41,"q":"The commonest cause of conductive deafness in adults is:","options":["Wax","Secretory otitis media","Otomycosis","Glomus tympanicum"],"section":null,"answer":"a"},{"n":42,"q":"The commonest cause of conductive deafness in children is:","options":["Wax","Secretory otitis media","Otomycosis","Otosclerosis"],"section":null,"answer":"b"},{"n":43,"q":"The commonest cause for sensorineural hearing loss in old age is:","options":["Acoustic neuroma","Presbycusis","Acoustic trauma","Meniere’s disease"],"section":null,"answer":"b"},{"n":44,"q":"The function of the middle ear muscles is","options":["Maintenance of balance","Movement of the ossicles","Opening of the Eustachian tube","Protection of the inner ear from the harmful effect of loud sounds"],"section":null,"answer":"d"},{"n":45,"q":"Maintenance of balance isn’t a function of the following systems","options":["Hearing","Proprioception of muscles, joints, and tendons","The vestibular part of the inner ear","Vision"],"section":null,"answer":"a"},{"n":46,"q":"The basic function of the Eustachian tube is","options":["Balance","Drainage of middle ear secretions","Transmission of sound waves","Tympanic cavity pressure adjustment"],"section":null,"answer":"d"},{"n":47,"q":"The external auditory canal is straightened in adults by","options":["Pulling the auricle back","Pulling the auricle forwards","Pulling the auricle up","Pulling the auricle up and back"],"section":null,"answer":"d"},{"n":48,"q":"Pain in acute tonsillitis is referred to the ear through:","options":["The 5th nerve.","The 9th nerve.","The 10th nerve.","2nd & 3rd cervical nerve."],"section":null,"answer":"b"},{"n":49,"q":"Pain in acute sinusitis is referred to the ear through:","options":["The 5th nerve.","The 9th nerve.","The 10th nerve.","2nd & 3rd cervical nerve."],"section":null,"answer":"a"},{"n":50,"q":"Pain in tempromandibular joint is referred to the ear through:","options":["The 5th nerve.","The 9th nerve.","The 10th nerve.","2nd & 3rd cervical nerve."],"section":null,"answer":"a"},{"n":51,"q":"Pain in cancer larynx is referred to the ear through:","options":["The 5th nerve.","The 9th nerve.","The 10th nerve.","2nd & 3rd cervical nerve."],"section":null,"answer":"c"},{"n":52,"q":"Referred otalgia may be due to the following except:","options":["Acute suppurative otitis media","Quinsy","Dental infection","Maxillary sinusitis"],"section":null,"answer":"a"},{"n":53,"q":"The medial wall of the middle ear does not show the following anatomical features:","options":["Eustachian tube orifice","Horizontal part of facial nerve","Oval & round windows","Promontory"],"section":null,"answer":"a"},{"n":54,"q":"Pain and discomfort on mastication is a manifestation of","options":["Acute mastoiditis","Acute suppurative otitis media","Bullous myringitis","Localized bacterial infective otitis externa"],"section":null,"answer":"d"},{"n":55,"q":"Conductive hearing loss may be caused by","options":["Ototoxicity","Noise induced hearing loss","Otosclerosis","Vestibular schwannoma"],"section":null,"answer":"c"},{"n":56,"q":"It is better to avoid ear wash for removal of:","options":["Wax","Inanimate foreign body","Impacted vegetable foreign body","Dead animate foreign body"],"section":null,"answer":"c"},{"n":57,"q":"It is better to avoid ear wash for removal of:","options":["Wax","Inanimate foreign body","Calculator battery","Dead animate foreign body"],"section":null,"answer":"c"},{"n":58,"q":"The causative organism in ear furuncle is:","options":["Proteus","Pseudomonas","Staph. Aureus","E coli"],"section":null,"answer":"c"},{"n":59,"q":"The following are possible complications of ear wash except:","options":["Caloric reaction","Paralysis of facial nerve","Perforation of the tympanic membrane","Syncope"],"section":null,"answer":"b"},{"n":60,"q":"In malignant otitis externa the following isn’t true:","options":["It is common in old diabetic patients.","There may be facial paralysis.","The commonest organism is pseudomonas.","Mainly treated surgically."],"section":null,"answer":"d"},{"n":61,"q":"True in malignant otitis externa:","options":["Is a truly malignant disease eroding the external canal","Is most seen in elderly uncontrolled diabetics","Staphylococcus aureus is the causative organism","Cannot lead to cranial nerve affection"],"section":null,"answer":"b"},{"n":62,"q":"Auricular hematoma","options":["May be complicated by otitis media","Cauliflower ear is one of its complications","Evacuation of the hematoma blood isn’t essential","Aspiration of the hematoma is sufficient in most of the cases"],"section":null,"answer":"b"},{"n":63,"q":"Uncontrolled diabetes in elderly patient may predispose to:","options":["Cholesteatoma","Malignant otitis externa","Nasal polyps","Vestibular neuronitis"],"section":null,"answer":"b"},{"n":64,"q":"The concept that the facial nerve supplies the auricle is related to:","options":["Ramsy-Hunt syndrome.","Jugular foramen syndrome.","Horner's syndrome.","Bell's palsy."],"section":null,"answer":"a"},{"n":65,"q":"Vertigo during an ear wash is due to:","options":["Auriculotemporal nerve stimulation","Vagal nerve stimulation","Too cold water","Associated otitis media"],"section":null,"answer":"c"},{"n":66,"q":"Treatment of traumatic rupture of tympanic membrane is","options":["Local antibiotics and suction of blood clots","Myringoplasty as soon as possible","Steroids","Reassurance and keep the ear dry"],"section":null,"answer":"d"},{"n":67,"q":"The basic treatment of auricular hematoma is","options":["Antibiotics","Cold fomentations","Evacuation and application of pressure","Simple needle aspiration and antibiotic"],"section":null,"answer":"c"},{"n":68,"q":"Tenderness on pressure on the tragus is a sign for","options":["Acute mastoiditis","Acute otitis media","Infective bacterial otitis externa","Lateral sinus thrombophlebitis"],"section":null,"answer":"c"},{"n":69,"q":"Furuncles of the external ear occurs in","options":["The whole length of external auditory canal","The outer 1/3 of external auditory canal","The inner 1/3 of external auditory canal","The outer 2/3 of the external auditory canal"],"section":null,"answer":"b"},{"n":70,"q":"Bullous myringitis does not cause the following symptom","options":["Ear pain","Sero-sanguinous otorrhea","Mild hearing loss","Vertigo"],"section":null,"answer":"d"},{"n":71,"q":"The commonest organism in otomycosis is","options":["Actinomycosis","Aspergillus nigar and candida albicans","Pseudomonas aeroginosa","Staphylococci"],"section":null,"answer":"b"},{"n":72,"q":"The single most important step in obtaining resolution of all forms of otitis externa is","options":["Acidifying antiseptic agents such as gentian violet","Local antibiotic drops","Suction debridement under an operating microscope and drying of the ear canal","Systemic antibiotics"],"section":null,"answer":"c"},{"n":73,"q":"Before ear washing hard wax is to be softened by","options":["Glycerin-sodium bicarbonate solution","Glycerin ichthyol solution","Glycerin phenol solution","Saline"],"section":null,"answer":"a"},{"n":74,"q":"Ear wash is contraindicated in","options":["Perforated tympanic membrane","Non-impacted foreign bodies in the external canal","Wax","otosclerosis"],"section":null,"answer":"a"},{"n":75,"q":"The commonest causative organism of malignant otitis externa is","options":["Hemophilus influenza","Pseudomonas species","Staphylococci","Streptococci"],"section":null,"answer":"b"},{"n":76,"q":"The following statement isn’t true for malignant otitis externa","options":["Examination of extemal auditory canal shows granulation tissue in its floor","It is locally malignant","May spread to involve the parotid region or the skull base","Usually occurs in old diabetics"],"section":null,"answer":"b"},{"n":77,"q":"The following isn’t a symptom of Ramsay Hunt syndrome","options":["Facial nerve paralysis","Mucopurulent otorrhea","Sensorineural hearing loss","Vertigo"],"section":null,"answer":"b"},{"n":78,"q":"Choose the correct statement:","options":["Ear washing isn’t contraindicated in traumatic perforation of the drum.","Pathological perforation of the drum occurs at any site while traumatic ones occurs in pars tensa only.","In ear washing, vasovagal attack may happen.","Ear washing is indicated in the presence of fistula between the middle & inner ear."],"section":null,"answer":"c"},{"n":79,"q":"The following statement is wrong regarding furunculosis of the external auditory canal","options":["Bony canal isn’t involved","Infection of the hair follicle","Seen in the cartilaginous part of the canal","In infants may cause facial nerve paresis"],"section":null,"answer":"d"},{"n":80,"q":"In traumatic rupture of the drum, which statement is false:","options":["The main treatment is conservative.","Local ear drops are highly indicated.","It heals spontaneously within 3 months.","It may be caused by longitudinal fracture of the temporal bone."],"section":null,"answer":"b"},{"n":81,"q":"Traumatic rupture of the tympanic membrane","options":["Cannot be caused by fracture of the temporal bone","Has thick, regular edges","Should be managed with myringoplasty if not healed within two weeks","If there is a persistent perforation after six months, myringoplasty will be indicated"],"section":null,"answer":"d"},{"n":82,"q":"Furuncles of the external ear occur in","options":["The whole length of external auditory canal.","The outer 1/3 of external auditory canal.","The inner 1/3 of external auditory canal.","The outer 2/3 of the external auditory canal."],"section":null,"answer":"b"},{"n":83,"q":"Which drug is more effective in treatment of malignant otitis externa","options":["Amphotericin B.","Ciprofloxacin.","Crystalline penicillin.","Metronidazole."],"section":null,"answer":"b"},{"n":84,"q":"Purulent otorrhea occurs in","options":["Acute suppurative otitis media","Herpes zoster oticus","Diffuse bacterial infective otitis extema","Otomycosis"],"section":null,"answer":"c"},{"n":85,"q":"Malignant otitis externa","options":["Is a neoplastic condition","Is caused by strept. pyogens","On examination you can see granulation tissues in the floor of external auditory canal","Surgical treatment is usually needed"],"section":null,"answer":"c"},{"n":86,"q":"Syringing the ear canal with a saline at 30° temperature leads to","options":["Ear canal infection","Ear pain","Traumatic rupture of the tympanic membrane","Vertigo"],"section":null,"answer":"d"},{"n":87,"q":"Which nerve is responsible for vasovagal attack during ear washing?","options":["Greater auricular nerve","Lesser occipital nerve","Auriculotemporal nerve","Arnold's nerve"],"section":null,"answer":"d"},{"n":88,"q":"The cough response caused while cleaning the ear canal is mediated by stimulation of:","options":["The V cranial nerve","Innervation of external ear canal by C2 and C3","The X cranial nerve","Branches of the VII cranial nerve"],"section":null,"answer":"c"},{"n":89,"q":"The symptom always present in bullous myringitis is:","options":["Facial nerve paralysis","Fever","Earache","Purulent car discharge"],"section":null,"answer":"c"},{"n":90,"q":"A 30-year-old male presents with unilateral ear pain and facial weakness on the same side. What condition should be considered?","options":["Ramsay Hunt syndrome","Bell’s palsy","Vestibular schwannoma","Meniere’s disease"],"section":null,"answer":"a"},{"n":91,"q":"A 65-year-old diabetic patient presents with severe left ear pain, fever, and purulent discharge. Examination reveals granulation tissue in the external auditory canal. What is the most likely diagnosis?","options":["Acute otitis media","Malignant otitis externa","Otitis extema","Chronic suppurative otitis media"],"section":null,"answer":"b"},{"n":92,"q":"A 25-year-old swimmer complains of intense right ear pain, discharge, and swelling that worsens when the tragus is pressed. Otoscopy shows canal edema. What is the most likely diagnosis?","options":["Acute otitis media","Otitis extema","Cerumen impaction","Cholesteatoma"],"section":null,"answer":"b"},{"n":93,"q":"In Gradenigo syndrome diplopia is due to inflammation of the following cranial nerve:","options":["III Nerve","IV nerve","V nerve","VI nerve"],"section":null,"answer":"d"},{"n":94,"q":"Conductive deafness in longitudinal temporal bone fracture may be due to:","options":["Brain injury","Ossicular disruption","Injury of the eighth cranial nerve","Inner ear concussion"],"section":null,"answer":"b"},{"n":95,"q":"Longitudinal temporal bone fracture:","options":["Is less common than the transverse type","Is usually associated with sensorineural hearing loss","Facial nerve paralysis is less common association with this type of temporal bone fracture than transverse type","Hemotympanum isn’t a feature with this type of temporal bone fracture"],"section":null,"answer":"c"},{"n":96,"q":"Which of the following isn’t feature of tympanic membrane retraction?","options":["Fore-shortened handle of malleus","Prominent lateral process of malleus","Schwartz sign","Distorted cone of light"],"section":null,"answer":"c"},{"n":97,"q":"Throbbing and severe earache is present in the following stage of acute otitis media:","options":["Stage of salpingitis","Stage of catarrhal otitis media","Stage of suppurative otitis media","Stage of tympanic membrane perforation"],"section":null,"answer":"c"},{"n":98,"q":"The tympanic membrane perforation in acute otitis media is","options":["Central in the pars tensa","Marginal in the pars tensa","Small in the pars flaccida","In the attic region"],"section":null,"answer":"a"},{"n":99,"q":"By central drum perforation we mean:","options":["A perforation at the central part of the drum","A perforation in the pars tensa which is surrounded by a rim of tympanic membrane","A perforation of the pars flaccida","A perforation in the pars tensa which isn’t surrounded in part by a rim of tympanic membrane"],"section":null,"answer":"b"},{"n":100,"q":"Which of the following isn’t seen in the tubotympanic type of chronic suppurative otitis media?","options":["Central tympanic membrane perforation","Marginal tympanic membrane perforation","Mucopurulent ear discharge","Profuse otorrhea"],"section":null,"answer":"b"},{"n":101,"q":"Cholesteatoma is characterized by","options":["Continuous mucopurulent ear discharge","A foul-smelling ear discharge","A central tympanic membrane perforation","Common with tubotympanic infection"],"section":null,"answer":"b"},{"n":102,"q":"In a patient suffering from purulent otorrhea and attic perforation:","options":["Treatment is essentially surgical","Medical treatment and follow up is sufficient","Myringoplasty is the needed treatment","Complications are not expected"],"section":null,"answer":"a"},{"n":103,"q":"Bezold’s abscess is a collection of pus:","options":["Above and in front of the auricle","Behind the auricle","In the upper part of the neck deep to the sternomastoid","In the peritonsillar space"],"section":null,"answer":"c"},{"n":104,"q":"During ear examination the reservoir sign is diagnostic of:","options":["Acute otitis media","Mastoid abscess","Petrositis","Cholesteatoma"],"section":null,"answer":"b"},{"n":105,"q":"Serious complications of cholesteatoma are due to:","options":["Presence of infection","Presence of suture lines in the middle ear cleft","Bone erosion","Vascular communication with intracranial structures"],"section":null,"answer":"c"},{"n":106,"q":"An early and diagnostic sign of mastoiditis is:","options":["Reservoir sign","Sagging of the posterosuperior part of the bony canal","Perforated tympanic membrane","Postauricular mastoid abscess"],"section":null,"answer":"b"},{"n":107,"q":"Vertigo and nystagmus induced by pressure on the tragus is diagnostic of:","options":["Serous labyrinthitis","Circumscribed labyrinthitis","Suppurative labyrinthitis","Dead ear"],"section":null,"answer":"b"},{"n":108,"q":"In a case of cholesteatoma, severe spontaneous vertigo with nausea and vomiting is suspicious of","options":["Circumscribed peri-labyrinthitis","Diffuse serous labyrinthitis","Extradural abscess","Petrositis"],"section":null,"answer":"b"},{"n":109,"q":"Postauricular abscess in infants and young children is drained by","options":["Ordinary postauricular incision","Dependent incision in the lower part","High up and transverse incision","Aspiration with wide pore needle"],"section":null,"answer":"c"},{"n":110,"q":"In myringotomy operation the posterosuperior quadrant of the tympanic membrane must be avoided:","options":["To avoid injury of dehiscent jugular bulb","To avoid injury of the ossicles","To avoid injury to the internal carotid artery","Both a & b"],"section":null,"answer":"b"},{"n":111,"q":"The combination of unilateral otorrhea, severe facial pain and diplopia is known as:","options":["Pierre Robin syndrome","Gradenigo’s syndrome","Kartagner syndrome","Ramsay Hunt syndrome"],"section":null,"answer":"b"},{"n":112,"q":"The first line of treatment in a child who develops lower motor neuron facial paralysis after acute otitis media is:","options":["Antibiotics and corticosteroids","Decompression of facial nerve","Exploration of facial nerve","Myringotomy"],"section":null,"answer":"d"},{"n":113,"q":"Intermittent fever with rigors and headache in a patient with cholesteatoma is mostly due to:","options":["Otogenic meningitis","Otogenic brain abscess","Lateral sinus thrombophlebitis","Extradural abscess"],"section":null,"answer":"c"},{"n":114,"q":"In lateral sinus thrombophlebitis positive Tobey-Ayer test indicates","options":["Starting resolution","Occlusion of sinus lumen","Occurrence of meningitis","Healthy sinus"],"section":null,"answer":"b"},{"n":115,"q":"Positive Kernig sign means","options":["Reflex flexion of the hips and knees when the neck is flexed","Inability to extend the knee completely when the hip is flexed on the abdomen","Inability to do rapid alternating movement","Combination of unilateral otorrhea, severe facial pain and diplopia"],"section":null,"answer":"b"},{"n":116,"q":"Positive Brudzniski sign means","options":["Reflex flexion of the hips and knees when the neck is flexed","Inability to extend the knee completely when the hip is flexed on the abdomen","Inability to do rapid alternating movement","Combination of unilateral otorrhea, severe facial pain and diplopia"],"section":null,"answer":"a"},{"n":117,"q":"A persistent profuse ear discharge after acute otitis media is","options":["Cholesteatoma","Secretory otitis media","Mastoiditis","Diffuse otitis externa"],"section":null,"answer":"c"},{"n":118,"q":"In otitic barotrauma, the following statement isn’t correct:","options":["Occurs during airplane rapid ascent","Occurs during airplane rapid descent","Can cause rupture of the tympanic membrane","Occurs during diving"],"section":null,"answer":"a"},{"n":119,"q":"Most cases of extradural abscess of the temporal lobe","options":["Are asymptomatic and discovered accidentally during mastoidectomy","Present with persistent ipsilateral temporal headache","Present with vertigo","Present with severe ear pain, hearing loss and tinnitus"],"section":null,"answer":"a"},{"n":120,"q":"The type of hearing loss in otosclerosis isn’t","options":["Conductive","Sensorineural","Mixed","Central"],"section":null,"answer":"d"},{"n":121,"q":"The XI, X and XI cranial nerves may be involved in all the following except:","options":["Acoustic neuroma","Transverse temporal bone fracture","Malignant otitis externa","Squamous cell carcinoma of the middle ear"],"section":null,"answer":"b"},{"n":122,"q":"In lower motor neuron facial paralysis with intact taste sensation at the anterior 2/3 of the tongue, the level of the lesion is:","options":["In the internal auditory canal","In the horizontal tympanic part","In the vertical part above the stapes","In the stylomastoid foramen"],"section":null,"answer":"d"},{"n":123,"q":"Failure to close the eye voluntarily is a symptom of","options":["Paralysis of the trigeminal nerve","Upper motor neuron facial paralysis","Lower motor neuron facial paralysis","Paralysis of the oculomotor nerve"],"section":null,"answer":"c"},{"n":124,"q":"Extensive cholesteatoma is best treated by","options":["Cortical mastoidectomy","Radical mastoidectomy","Modified radical mastoidectomy","Myringotomy with insertion of T tube"],"section":null,"answer":"b"},{"n":125,"q":"Which of the following statements is wrong concerning myringotomy operation:","options":["It is indicated in acute suppurative otitis media with bulging drum","It is indicated in secretory otitis media after failure of medical treatment","It may be done as a method of treatment of otosclerosis","Residual perforation of the tympanic membrane is one of its complications"],"section":null,"answer":"c"},{"n":126,"q":"Acute mastoiditis isn’t manifested by:","options":["Tenderness over mastoid antrum.","Continuous ear discharge.","Sagging of posterosuperior meatal wall.","Obliteration of retro-auricular sulcus."],"section":null,"answer":"d"},{"n":127,"q":"Vertigo is a case of cholesteatoma is a suggestive of:","options":["Temporal lobe abscess.","Acute petrositis.","Lateral sinus thrombosis.","Labyrinthine fistula."],"section":null,"answer":"d"},{"n":128,"q":"Retracted drum isn’t characterized by:","options":["Disturbed cone of light","Prominent malleolar folds","Decreased drum mobility","Central drum perforation"],"section":null,"answer":"d"},{"n":129,"q":"The best treatment of otosclerosis:","options":["Grommet’s tube","Stapedectomy","Myringoplasty","Mastoidectomy"],"section":null,"answer":"b"},{"n":130,"q":"Safe type of chronic suppurative otitis media is characterized by:","options":["Scantly offensive ear discharge","Profuse mucopurulent ear discharge","Marginal perforation","Attic perforation"],"section":null,"answer":"b"},{"n":131,"q":"Schwartz’s sign may be positive in:","options":["Chronic suppurative otitis media","Atelectatic middle ear","Meniere’s disease","Otosclerosis"],"section":null,"answer":"d"},{"n":132,"q":"Griessinger’s sign is positive in:","options":["Acute petrositis","Acute sinusitis","Acute labyrinthitis","Lateral sinus thrombophlebitis"],"section":null,"answer":"d"},{"n":133,"q":"One of the signs of otogenic cerebellar abscess is:","options":["Hemiplegia","Hemianesthesia","Aphasia","Dysdiadokokinesia"],"section":null,"answer":"d"},{"n":134,"q":"Facial palsy is most commonly:","options":["Neoplastic.","Traumatic.","Herpetic.","Bell's palsy."],"section":null,"answer":"d"},{"n":135,"q":"The most common cause of otitis media with effusion is:","options":["Inadequate treatment of chronic otitis media.","Nasopharyngeal neoplasm.","Adenoids","Otitic barotraumas."],"section":null,"answer":"c"},{"n":136,"q":"Complete LMNL facial paralysis due to excision of big acoustic neuroma isn’t associated with:","options":["Loss of lacrimation of the ipsilateral eye.","Loss of taste of the anterior 2/3 of the tongue.","Loss of stapedial reflex.","Hyperacusis."],"section":null,"answer":"d"},{"n":137,"q":"A patient with uncomplicated CSOM has:","options":["Ear discharge & headache.","Ear discharge & dizziness.","Ear discharge & hearing impairment.","Ear discharge & fever."],"section":null,"answer":"c"},{"n":138,"q":"Myringotomy isn’t indicated in:","options":["Secretory otitis media","Acute otitis media with bulging drum","Otitic barotrauma","Attic cholesteatoma"],"section":null,"answer":"d"},{"n":139,"q":"Of the following the most important in the management of Bell's palsy is:","options":["Care of the eye","Facial nerve decompression","Corticosteroids","Psychotherapy"],"section":null,"answer":"a"},{"n":140,"q":"Irregular attacks of fever and rigors is a clinical manifestation of:","options":["Lateral sinus thrombophlebitis","Mastoiditis","Labyrinthitis","Brain abscess"],"section":null,"answer":"a"},{"n":141,"q":"Bezold's abscess is a swelling:","options":["Behind the ear","In front of the ear","Below the ear in the neck","Above the ear"],"section":null,"answer":"c"},{"n":142,"q":"An irregular small perforation in an otherwise healthy tympanic membrane occurs in:","options":["Cholesteatoma","Tubotympanic otitis media","Traumatic perforation of the tympanic membrane","Bullous myringitis"],"section":null,"answer":"c"},{"n":143,"q":"Manifestations of otogenic facial nerve paralysis may include the following except:","options":["Deviation of the mouth to the same side of lesion","Inability to show the teeth on whistle","Inability to close the eye","Inability to raise the eyebrow"],"section":null,"answer":"a"},{"n":144,"q":"Severe headache, vomiting, dysphagia &visual field defects in a patient with cholesteatoma indicate:","options":["Secretory otitis media","Otogenic facial paralysis","Distant metastasis","Temporal lobe abscess"],"section":null,"answer":"d"},{"n":145,"q":"Improper treatment of diffuse suppurative labyrinthitis results in","options":["Meningitis","Cholesteatoma","Facial nerve paralysis","Parapharyngeal abscess"],"section":null,"answer":"a"},{"n":146,"q":"Deviation of the angle of the mouth, intact eye lid movement and normal emotional movements:","options":["Upper motor neuron facial paralysis","Parkinsonism","Lower motor neuron facial paralysis","Paralysis of the mandibular branch of the facial nerve during parotid surgery"],"section":null,"answer":"a"},{"n":147,"q":"Fever, headache& neck rigidity in a child with an offensive car discharge requires","options":["Diagnostic lumbar puncture","CT scan with contrast of the brain","Blood culture","Culture& and sensitivity of the ear discharge"],"section":null,"answer":"a"},{"n":148,"q":"A continuously discharging ear after acute suppurative otitis media is mostly due to:","options":["Otitis media with effusion","Otitis extema","Cholesteatoma","Mastoiditis"],"section":null,"answer":"d"},{"n":149,"q":"Conductive hearing loss, LMN facial paralysis and otorrhagia after trauma to the head is:","options":["Longitudinal fracture of temporal bone","Transverse fracture of the temporal bone","Traumatic rupture of the tympanic membrane only","Otitic barotrauma"],"section":null,"answer":"a"},{"n":150,"q":"Acute otitis media is less common in adults than in children because adults have:","options":["Better function of the Eustachian tube","Inecreased incidence of upper respiratory tract infection","Presence of adenoids","Dental caries"],"section":null,"answer":"a"},{"n":151,"q":"The following isn’t an indication of myringotomy in acute suppurative otitis media","options":["Bulged tympanic membrane","Facial nerve paralysis","Failure of medical treatment for one week","Non-anatomical tympanic membrane perforation"],"section":null,"answer":"c"},{"n":152,"q":"Acute suppurative otitis media after perforation isn’t characterized by","options":["High grade fever","Otorrhea","Earache decreases","Hearing loss and tinnitus"],"section":null,"answer":"a"},{"n":153,"q":"In unilateral secretory otitis media in adults raise the suspicion of","options":["AIDS","Infectious mononucleosis","Nasopharyngeal tumor","Parapharyngeal tumor"],"section":null,"answer":"c"},{"n":154,"q":"The basic function of Grommet’s tube is","options":["Middle ear drainage","Middle ear ventilation","Sound transmission","b&c"],"section":null,"answer":"b"},{"n":155,"q":"The following statement is false for cholesteatoma","options":["It can lead to attic perforation","It is neoplastic","It may be complicated by facial nerve paralysis","It may be congenital in origin"],"section":null,"answer":"b"},{"n":156,"q":"The following isn’t part of Gradenigo's triad","options":["Diplopia","Pain in and around the eye","Persistent otorrhea","Vertigo"],"section":null,"answer":"d"},{"n":157,"q":"Mastoid abscess is treated by","options":["Antibiotics","Cortical mastoidectomy","Incision and drainage","Myringotomy"],"section":null,"answer":"b"},{"n":158,"q":"Facial nerve paralysis below the nerve to stapedius leads to","options":["Loss of lacrimation","Lower motor neuron paralysis of facial muscles","Hyperacusis","Squint"],"section":null,"answer":"b"},{"n":159,"q":"Sagging of the posterosuperior wall of the external auditory canal occurs in:","options":["Acute mastoiditis.","Furunculosis of the external ear.","Otitis media.","Petrositis."],"section":null,"answer":"a"},{"n":160,"q":"Sagging of the posterosuperior wall of the external auditory canal occurs in the:","options":["Bony external auditory canal","Cartilaginous external auditory canal","Whole length of external auditory canal","Auricle"],"section":null,"answer":"a"},{"n":161,"q":"Griesinger's sign is:","options":["Edema & tenderness over the posterior border of the mastoid process.","Unilateral pulsating otorrhea.","Vertigo & nystagmus on increasing the pressure of the EAC.","Tenderness on the tip of mastoid bone."],"section":null,"answer":"a"},{"n":162,"q":"Which operation isn’t used in management of chronic otitis media","options":["Modified radical mastoidectomy","Myringotomy and Grommet’s tube insertion","Radical mastoidectomy","Stapedectomy"],"section":null,"answer":"d"},{"n":163,"q":"The predisposing factors of acute otitis media in infants do not include:","options":["Adenoiditis tonsillitis and exanthemata are frequent in children","Contaminated milk may enter the Eustachian tube because of feeding in supine position","During teething with it associated rhinitis, gastroenteritis and artificial feeding","The longer, narrower, and vertical Eustachian tube predisposes to infection"],"section":null,"answer":"d"},{"n":164,"q":"The fluids present in secretory otitis media is:","options":["Mucopurulent.","Serosanguinous.","Purulent.","Transudates."],"section":null,"answer":"d"},{"n":165,"q":"Management of acute suppurative otitis media without tympanic membrane perforation but with bulged tympanic membrane about to rupture is","options":["Parenteral antibiotics","Myringotomy","Myringotomy and medical treatment","Cortical mastoidectomy"],"section":null,"answer":"c"},{"n":166,"q":"In lesion of facial nerve at vertical part below the nerve of stapedius there is:","options":["Loss of taste of the anterior 2/3 of the tongue ipsilaterally.","Total loss of salivation.","Impairment of lacrimation.","Hyperacusis."],"section":null,"answer":"a"},{"n":167,"q":"In lesion of the facial nerve at horizontal part, the following isn’t one of the characteristics:","options":["Loss of taste.","Facial muscle paralysis","Hyperacusis.","Hearing loss"],"section":null,"answer":"d"},{"n":168,"q":"In UMNL of the facial nerve, there is:","options":["Paralysis of the muscles of the upper 1/2 of the face on the opposite side.","Paralysis involves the voluntary but spares the emotional & associative movement.","Hypotonia.","Hyporeflexia."],"section":null,"answer":"b"},{"n":169,"q":"In LMNL of the facial nerve, there is:","options":["Paralysis of the muscles only of the lower 1/2 of the face on the opposite side.","Paralysis involves the voluntary but spares the emotional & associative movement.","Hypotonia.","Hyperreflexia."],"section":null,"answer":"c"},{"n":170,"q":"In unilateral LMNL of the facial nerve, there is:","options":["Paralysis of the muscles of the lower & upper 1/2 of the face on the opposite side.","Paralysis involves the voluntary but spares the emotional & associative movement.","Paralysis of the muscles of the lower & upper 1/2 of the face on the same side.","Associated usually with hemiplegia"],"section":null,"answer":"c"},{"n":171,"q":"In otosclerosis","options":["Commoner in children","Commonly unilateral","Only lead to conductive hearing loss","Positive family history is common"],"section":null,"answer":"d"},{"n":172,"q":"Unusual bleeding in removing aural polyp is seen in","options":["Cholesteatoma","Glomus jugular tumor","Osteoma","Otosclerosis"],"section":null,"answer":"b"},{"n":173,"q":"Stapedectomy is the operation of choice for:","options":["Otosclerosis","Bell's palsy","Meniere's disease","Cholesteatoma"],"section":null,"answer":"a"},{"n":174,"q":"CSF examination in case of meningitis shows:","options":["Sugar increased.","Intracranial pressure diminished.","Protein increased.","Cell count diminished."],"section":null,"answer":"c"},{"n":175,"q":"Otoscopic manifestations of secretory otitis media do not include:","options":["Perforation at pars flaccida","Transverse handle of malleus","Absent cone of light","Air bubbles behind the tympanic membrane"],"section":null,"answer":"a"},{"n":176,"q":"Manifestations of otogenic facial nerve paralysis do not include:","options":["Deviation of the mouth to the same side of lesion","Inability to show the teeth or whistle","Inability to close the eye","Inability to raise the eyebrow"],"section":null,"answer":"a"},{"n":177,"q":"Otosclerosis means:","options":["Congenital fixation of incus","Fixation of stapes by fibrous tissue","Ossicular disruption","Replacement of compact bone with spongy bone fixing the stapes"],"section":null,"answer":"d"},{"n":178,"q":"Retracted tympanic membrane isn’t characterized by the following:","options":["Accentuation of malleolar folds","Fragmentation of cone of light","Hypermobility of tympanic membrane","Prominent lateral process of malleus"],"section":null,"answer":"c"},{"n":179,"q":"In Longitudinal fracture of the temporal bone the following isn’t true:","options":["LMNL facial palsy.","Traumatic perforation of the tympanic membrane.","Conductive hearing loss.","Profound sensorineural hearing loss."],"section":null,"answer":"d"},{"n":180,"q":"Suppurative labyrinthitis may complicate:","options":["Cholesteatoma","Otomycosis","Salicylate toxicity","Streptomycin toxicity"],"section":null,"answer":"a"},{"n":181,"q":"Management of acute suppurative otitis media without tympanic membrane perforation but with bulged tympanic membrane about to rupture is","options":["Parenteral antibiotics","Myringotomy","Myringotomy and medical treatment","Cortical mastoidectomy"],"section":null,"answer":"c"},{"n":182,"q":"Facial nerve injury at its tympanic (horizontal) segment leads to","options":["Ipsilateral facial anesthesia","Loss of salivation from the parotid salivary gland.","Loss of taste on the posterior 1/3 of the tongue.","Hyperacusis (intolerance of loud sounds)"],"section":null,"answer":"d"},{"n":183,"q":"Characteristic sun-rising appearance of the tympanic membrane is diagnostic of","options":["Cholesteatoma","Glomus tumor","Otosclerosis","Petrositis"],"section":null,"answer":"b"},{"n":184,"q":"Cholesteatoma is:","options":["Benign middle ear tumor.","Skin in a wrong place.","Specific middle ear granuloma.","None of the above."],"section":null,"answer":"b"},{"n":185,"q":"Bezold's abscess is a swelling:","options":["Behind the ear.","Below the ear in the neck.","Above the ear.","In front of the ear."],"section":null,"answer":"b"},{"n":186,"q":"Inability to raise the eyebrow & close the same eye with deviation of the angle of the mouth to the opposite side is:","options":["UMNL 7th cranial nerve palsy.","UMNL 5th cranial nerve palsy.","LMNL 5th cranial nerve palsy.","LMNL 7th cranial nerve palsy."],"section":null,"answer":"d"},{"n":187,"q":"Unilateral hearing loss with pulsating tinnitus is suggestive of:","options":["Otosclerosis.","Extradural abscess complicating CSOM.","Glomus tumor.","Acoustic neuroma."],"section":null,"answer":"c"},{"n":188,"q":"The intracranial complications of cholesteatoma do not include:","options":["Extradural abscess.","Lateral sinus thrombosis.","Petrositis.","Meningitis."],"section":null,"answer":"c"},{"n":189,"q":"Myringotomy in acute suppurative otitis media is indicated in the presence of","options":["Congested tympanic membrane.","Facial nerve paralysis.","Failure of medical treatment for one week.","Big kidney shaped tympanic membrane perforation."],"section":null,"answer":"b"},{"n":190,"q":"The basic function of Grommet's tube is","options":["Middle ear drainage.","Middle ear ventilation.","Sound transmission.","Improves middle ear muscles mobility."],"section":null,"answer":"b"},{"n":191,"q":"Positive fistula sign can be seen in","options":["Circumscribed labyrinthitis.","Meniere's disease.","Preauricular sinus.","Vestibular neuronitis."],"section":null,"answer":"a"},{"n":192,"q":"Marginal tympanic membrane perforation is a manifestation of","options":["Acute suppurative otitis media","Atticoantral chronic suppurative otitis media","Traumatic tympanic membrane perforation","Tubotympanic chronic suppurative otitis media"],"section":null,"answer":"b"},{"n":193,"q":"Mucopurulent otorrhea occurs in","options":["Tubotympanic chronic suppurative otitis media","Herpes zoster oticus","Diffuse bacterial infective otitis externa","Otomycosis"],"section":null,"answer":"a"},{"n":194,"q":"Secretory otitis media is","options":["A common cause of sensorineural hearing loss","A common finding in cleft palate patients","Characterized by type A tympanogram","Commoner in adults"],"section":null,"answer":"b"},{"n":195,"q":"The character of otorrhea in atticoantral infection is","options":["Mucoid","Offensive","Profuse","Watery"],"section":null,"answer":"b"},{"n":196,"q":"Cortical mastoidectomy operation is indicated in mastoiditis with","options":["Failure of medical treatment and myringotomy for 2 days","Failure of medical treatment and myringotomy for one week","Failure of medical treatment for 2 days","Failure of medical treatment for one week"],"section":null,"answer":"a"},{"n":197,"q":"Sagging of the postrosuperior wall of the bony part of the of the external auditory meatus is diagnostic for","options":["Acute suppurative otitis media with tympanic membrane perforation","Acute suppurative otitis media without tympanic membrane perforation","Lateral sinus thrombophlebitis","Mastoid abscess"],"section":null,"answer":"d"},{"n":198,"q":"The commonest site for the perilymphatic fistula (circumscribed labyrinthitis) is","options":["Attic","Lateral semicircular","Mastoid process","Promontory"],"section":null,"answer":"b"},{"n":199,"q":"The type of hearing loss in diffuse serous labyrinthitis secondary to atticoantral CSOM is","options":["Central","Conductive","Mixed","Sensorineural"],"section":null,"answer":"c"},{"n":200,"q":"Griesinger's sign is diagnostic for","options":["Acute suppurative otitis media with tympanic membrane perforation","Acute suppurative otitis media without tympanic membrane perforation","Lateral sinus thrombophlebitis","Mastoid abscess"],"section":null,"answer":"c"},{"n":201,"q":"Gradenigo's syndrome does not include","options":["Persistent otorrhea","Pain in and around the eye","Diplopia","Vertigo"],"section":null,"answer":"d"},{"n":202,"q":"Which of the following is true regarding facial nerve palsy associated with temporal bone fracture?","options":["Common with longitudinal fracture","Common with transverse fracture","Always associated with CSF otorrhea","Facial nerve injury is always complete"],"section":null,"answer":"b"},{"n":203,"q":"Which of the following is true about cholesteatoma?","options":["It is a benign tumour","Metastasizes to lymph node","Erodes bone","Malignant potential"],"section":null,"answer":"c"},{"n":204,"q":"A 45-year-old male presents with unilateral hearing loss and pulsatile tinnitus. A CT scan reveals a vascular mass in the middle ear. What is the most likely diagnosis?","options":["Vestibular schwannoma","Cholesteatoma","Glomus tumor","Otosclerosis"],"section":null,"answer":"c"},{"n":205,"q":"In which condition would you expect to find \"Schwartz sign\" on examination?","options":["Cholesteatoma","Vestibular schwannoma","Meniere's disease","Otosclerosis"],"section":null,"answer":"d"},{"n":206,"q":"A patient has persistent ear discharge and a perforated tympanic membrane. What is the likely diagnosis?","options":["Acute otitis media","Chronic suppurative otitis media","Otitis externa","Eustachian tube dysfunction"],"section":null,"answer":"b"},{"n":207,"q":"A 7-year-old girl presents with severe left ear pain, fever, and a history of recent upper respiratory infection. Examination reveals an inflamed tympanic membrane with bulging. What is the most likely diagnosis?","options":["Otitis externa","Otitis media with effusion","Cholesteatoma","Acute otitis media"],"section":null,"answer":"d"},{"n":208,"q":"The commonest cause of bilateral sensorineural hearing loss in elderly individuals is:","options":["Cochlear otosclerosis","Presbycusis","Diabetes mellitus","Ototoxicity"],"section":null,"answer":"b"},{"n":209,"q":"Surgical treatment of Meniere's disease may include:","options":["Myringoplasty","Ossiculoplasty","Radical mastoidectomy","Vestibular nerve section"],"section":null,"answer":"d"},{"n":210,"q":"The following drug isn't ototoxic:","options":["Gramycin.","Saliclates.","Kanamycin.","Ciprofloxacin"],"section":null,"answer":"d"},{"n":211,"q":"The commonest presenting symptoms of vestibular schwannoma are","options":["Unilateral tinnitus with progressive sensorineural hearing loss","Vertigo and loss of balance","Facial and trigeminal nerve paralysis","Sudden sensorineural hearing loss with tinnitus"],"section":null,"answer":"a"},{"n":212,"q":"The commonest cause of vertigo is:","options":["Meniere's disease","Labyrinthitis","Benign paroxysmal positional vertigo","Ototoxicity"],"section":null,"answer":"c"},{"n":213,"q":"The most diagnostic investigation in a case of acoustic neuroma is:","options":["CT with contrast","MRI","Audiological evaluation","Vestibular investigations"],"section":null,"answer":"b"},{"n":214,"q":"The following drug isn't ototoxic:","options":["Chloroquine","Cotrimoxazole","Cisplatin","Furosemide"],"section":null,"answer":"b"},{"n":215,"q":"Sudden longstanding vertigo without hearing loss is caused by","options":["Benign paroxysmal positional vertigo","Meniere's disease","Vestibular neuronitis","Vestibular schwannoma"],"section":null,"answer":"c"},{"n":216,"q":"Brief attacks of vertigo lasting for less than one minute are due to","options":["Benign paroxysmal positional vertigo","Meniere's disease","Vestibular neuronitis","Vestibular schwannoma"],"section":null,"answer":"a"},{"n":217,"q":"The following statement isn't true regarding Meniere's disease:","options":["It is an endolymphatic hydrops.","It is always unilateral","The type of deafness is conductive.","Salt restriction is crucial in management"],"section":null,"answer":"c"},{"n":218,"q":"Single attack of vertigo in Meniere's disease lasts for","options":["Seconds to minute","Hours to days","Weeks","Minutes to hours"],"section":null,"answer":"d"},{"n":219,"q":"Attack of vertigo lasting for more than one day is due to","options":["Vestibular neuronitis","Benign paroxysmal positional vertigo","Meniere's disease","Vestibular schwannoma"],"section":null,"answer":"a"},{"n":220,"q":"In Meniere's disease","options":["Each vertigo attack lasts for seconds to few minutes","Hearing loss is characteristically low frequency sensorineural hearing loss","In between the vertigo attacks the patient feels dizzy","The condition is commonly bilateral"],"section":null,"answer":"b"},{"n":221,"q":"Which disease may cause vertigo without hearing loss","options":["Benign paroxysmal positional vertigo","Labyrinthitis","Meniere's disease","Vestibular schwannoma"],"section":null,"answer":"a"},{"n":222,"q":"What is the classic triad of symptoms associated with Meniere's disease?","options":["Earache, fever, discharge","Hearing loss, fullness, pain","Tinnitus, fullness, headache","Hearing loss, tinnitus, vertigo"],"section":null,"answer":"d"},{"n":223,"q":"Which of the following symptoms would most likely indicate labyrinthitis?","options":["Hearing loss and vertigo","Earache and fever","Tinnitus and fullness","Nasal congestion and headache"],"section":null,"answer":"a"},{"n":224,"q":"A patient presents with severe dizziness that worsens when turning their head quickly in bed but has normal audiometric findings; what should be suspected?","options":["Meniere's disease","Benign paroxysmal positional vertigo (BPPV)","Vestibular neuritis","Labyrinthitis"],"section":null,"answer":"b"},{"n":225,"q":"A 50-year-old female presents with fluctuating hearing loss, tinnitus, and episodes of vertigo lasting for several hours. What is the most appropriate management option for her condition?","options":["Dietary modifications and diuretics","Surgical decompression","Systemic steroids","Antihistamines"],"section":null,"answer":"a"},{"n":226,"q":"A 70-year-old man presents with sudden onset vertigo, nausea, and unilateral hearing loss and tinnitus after a cold. What is the most likely diagnosis?","options":["Labyrinthitis","Meniere's disease","Vestibular neuritis","Benign paroxysmal positional vertigo"],"section":null,"answer":"a"},{"n":227,"q":"What is the primary cause of Meniere’s disease?","options":["Viral infection","Endolymphatic hydrops","Ossicular fixation","Cerumen impaction"],"section":null,"answer":"b"},{"n":228,"q":"What distinguishes labyrinthitis from vestibular neuritis?","options":["Presence of hearing loss","Duration of vertigo","Presence of fever","Facial paralysis"],"section":null,"answer":"a"},{"n":229,"q":"The most common canal affected in BPPV is:","options":["Anterior semicircular canal","Posterior semicircular canal","Lateral semicircular canal","Cochlea"],"section":null,"answer":"b"},{"n":230,"q":"Treatment for posterior canal BPPV includes:","options":["Epley maneuver","Stapedectomy","Antibiotics","Diuretics"],"section":null,"answer":"a"},{"n":231,"q":"Presbycusis is characterized by:","options":["High-frequency sensorineural hearing loss","Conductive hearing loss","Low-frequency hearing loss","Mixed hearing loss"],"section":null,"answer":"a"},{"n":232,"q":"The cochlear implant is indicated for:","options":["Severe to profound sensorineural hearing loss","Conductive hearing loss","Mild hearing loss","Vertigo"],"section":null,"answer":"a"},{"n":233,"q":"A 45-year-old patient presents with recurrent episodes of vertigo, fluctuating hearing loss, tinnitus, and ear fullness. Which is the most likely diagnosis?","options":["Meniere’s disease","Vestibular neuritis","Otosclerosis","Acoustic neuroma"],"section":null,"answer":"a"},{"n":234,"q":"An elderly patient complains of gradual bilateral hearing loss predominantly affecting low frequencies with a normal tympanic membrane and no vestibular symptoms. What is the likely diagnosis?","options":["Otosclerosis","Presbycusis","Meniere’s disease","Sudden sensorineural hearing loss"],"section":null,"answer":"a"},{"n":235,"q":"A young adult complains of episodic vertigo triggered by positional changes, lasting seconds to minutes. What test can confirm this diagnosis?","options":["Dix-Hallpike","Audiometry","MRI brain","Tympanometry d b c b a c a b a b a c c a d d c a c b c c c d a a c b d b c b c b b c c a d c a c b d c b b d c a b c b a a c b c c a c a d b b b c b c b c d c d b b b a d c c d b c d d c c c b a a c a a b c a b b b d c a a d a d c d c c b b b d c b b a b d d c b d b d b d b b c d a b b c a b b d a d d c d c c d d c b a d b b a c b a c a a c c d b a a b a a d c b d a c b b a d a d a b d c d a b b a c c c a a c d a b b c a c b d a b a d a b a d a d a a c b b c a c d a b a d a b a"],"section":null,"answer":"a"}];
+const HAS_KEY = true;
+const STORE = "ent-ear-v1";
+const LETTERS = ["a","b","c","d"];
+let order = DATA.map((_,i)=>i);
+let idx = 0;
+let answers = {};   // question n -> chosen index
+let done = false;
+
+const $ = id => document.getElementById(id);
+const screen = name => {
+  ["start","quiz","result"].forEach(s => $(s).classList.toggle("on", s===name));
+  $("nav").style.display = (name==="quiz") ? "block" : "none";
+};
+
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({answers, idx, done, order})); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(STORE);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !s.answers) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function clearSaved(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+
+function answeredCount(){ return Object.keys(answers).length; }
+function correctCount(){ if(!HAS_KEY) return 0;
+  return DATA.filter(q => q.answer && answers[q.n]===LETTERS.indexOf(q.answer)).length; }
+
+function updateTop(){
+  const total = DATA.length;
+  const a = answeredCount();
+  $("bar").style.width = (100*a/total) + "%";
+  $("chip").textContent = HAS_KEY
+    ? a + "/" + total + " · " + correctCount() + " right"
+    : a + "/" + total;
+}
+
+function render(){
+  const qi = order[idx];
+  const q = DATA[qi];
+  $("qnum").textContent = "Question " + (idx+1) + " of " + DATA.length + (q.n!==idx+1 ? " · #" + q.n : "");
+  const chosen = answers[q.n];
+  const has = chosen !== undefined;
+  const ci = HAS_KEY && q.answer ? LETTERS.indexOf(q.answer) : -1;
+  $("qstate").textContent = has ? "answered" : "";
+  const sect = $("sect");
+  if(q.section){ sect.textContent = q.section; sect.style.display = "inline-block"; }
+  else { sect.style.display = "none"; }
+  $("qtext").textContent = q.q;
+
+  const box = $("opts");
+  box.innerHTML = "";
+  q.options.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.type = "button";
+    b.innerHTML = '<span class="k">' + LETTERS[i] + '</span><span>' + escapeHtml(text) + '</span>';
+    if(has){
+      b.disabled = true;
+      if(i===chosen) b.classList.add("sel");
+      if(HAS_KEY){
+        if(i===ci) { b.classList.add("ok"); }
+        else if(i===chosen && i!==ci){ b.classList.add("bad"); }
+        if(i===chosen && i===ci){ b.classList.add("ok"); b.classList.remove("sel"); }
+      }
+    } else {
+      b.onclick = () => pick(q, i);
+    }
+    box.appendChild(b);
+  });
+
+  const fb = $("fb");
+  fb.className = "fb";
+  if(has){
+    if(HAS_KEY){
+      if(chosen===ci){ fb.classList.add("on","good"); fb.textContent = "Correct."; }
+      else { fb.classList.add("on","wrong"); fb.textContent = "Wrong — correct answer: " + q.answer + ") " + q.options[ci]; }
+    } else {
+      fb.classList.add("on","info"); fb.textContent = "Your answer is saved.";
+    }
+  }
+
+  $("prevBtn").disabled = idx===0;
+  $("nextBtn").textContent = (idx===DATA.length-1) ? "Finish" : "Next";
+  const remaining = DATA.length - answeredCount();
+  if(HAS_KEY && remaining>0 && idx===DATA.length-1) $("nextBtn").textContent = "Finish (" + remaining + " left)";
+  updateTop();
+}
+
+function pick(q, i){
+  if(answers[q.n]!==undefined) return;
+  answers[q.n] = i;
+  save(); render();
+}
+
+function next(){
+  if(idx < DATA.length-1){ idx++; save(); render(); window.scrollTo({top:0}); }
+  else finish();
+}
+function prev(){ if(idx>0){ idx--; save(); render(); window.scrollTo({top:0}); } }
+
+function finish(){
+  done = true; save();
+  const total = DATA.length;
+  const answered = answeredCount();
+  const correct = correctCount();
+  $("rev").innerHTML = "";
+
+  if(HAS_KEY){
+    const pct = Math.round(100*correct/total);
+    $("bigScore").textContent = pct + "%";
+    $("scoreLbl").textContent = correct + " correct out of " + total + (answered<total ? " · " + (total-answered) + " left blank" : "");
+    $("stats").innerHTML =
+      stat(correct, "correct") + stat(answered-correct, "wrong") + stat(total-answered, "blank");
+  } else {
+    $("bigScore").textContent = answered + "/" + total;
+    $("scoreLbl").textContent = "answered — this file has no answer key, so nothing is scored";
+    $("stats").innerHTML = stat(answered, "answered") + stat(total-answered, "left");
+  }
+  updateTop();
+  buildReview(false);
+  screen("result");
+  window.scrollTo({top:0});
+}
+
+function stat(v,l){ return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
+
+function buildReview(all){
+  const rev = $("rev");
+  rev.innerHTML = "";
+  const list = DATA.filter(q => all ? true : (HAS_KEY ? answers[q.n]!==LETTERS.indexOf(q.answer) : true));
+  if(!list.length){
+    rev.innerHTML = '<div class="revitem right"><div class="q">Nothing wrong. All ' + DATA.length + ' correct.</div></div>';
+    return;
+  }
+  list.forEach(q => {
+    const chosen = answers[q.n];
+    const ci = HAS_KEY && q.answer ? LETTERS.indexOf(q.answer) : -1;
+    const d = document.createElement("div");
+    d.className = "revitem";
+    if(chosen===undefined) d.classList.add("skip");
+    else if(HAS_KEY) d.classList.add(chosen===ci ? "right" : "wrong");
+    let h = '<div class="n">Question ' + q.n + '</div><div class="q">' + escapeHtml(q.q) + '</div>';
+    if(chosen===undefined){
+      h += '<div class="line na">Not answered</div>';
+    } else if(HAS_KEY){
+      h += '<div class="line you' + (chosen===ci?' ok':'') + '">Your answer: ' + LETTERS[chosen] + ") " + escapeHtml(q.options[chosen]) + '</div>';
+      if(chosen!==ci) h += '<div class="line cor">Correct: ' + q.answer + ") " + escapeHtml(q.options[ci]) + '</div>';
+    } else {
+      h += '<div class="line na">Your answer: ' + LETTERS[chosen] + ") " + escapeHtml(q.options[chosen]) + '</div>';
+    }
+    d.innerHTML = h;
+    rev.appendChild(d);
+  });
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function startFresh(){
+  answers = {}; idx = 0; done = false; order = DATA.map((_,i)=>i);
+  clearSaved(); updateTop(); render(); screen("quiz"); window.scrollTo({top:0});
+}
+
+function resume(s){
+  answers = s.answers || {}; idx = s.idx || 0; done = false;
+  if(s.order && s.order.length===DATA.length) order = s.order;
+  updateTop(); render(); screen("quiz"); window.scrollTo({top:0});
+}
+
+$("startBtn").onclick = startFresh;
+$("againBtn").onclick = startFresh;
+$("nextBtn").onclick = next;
+$("prevBtn").onclick = prev;
+$("reviewBtn").onclick = () => {
+  const showing = $("reviewBtn").dataset.all === "1";
+  if(showing){ $("reviewBtn").dataset.all = "0"; $("reviewBtn").textContent = "Show all questions"; buildReview(false); }
+  else { $("reviewBtn").dataset.all = "1"; $("reviewBtn").textContent = HAS_KEY ? "Show only mistakes" : "Hide list"; buildReview(true); }
+};
+
+(function init(){
+  const saved = load();
+  updateTop();
+  if(saved && Object.keys(saved.answers||{}).length){
+    $("resumeBtn").style.display = "block";
+    $("resumeBtn").textContent = "Continue — " + Object.keys(saved.answers).length + " of " + DATA.length + " answered";
+    $("resumeBtn").onclick = () => resume(saved);
+    $("startBtn").textContent = "Start over from question 1";
+  }
+  if(!HAS_KEY) $("startBtn").textContent = $("startBtn").textContent || "Start";
+  screen("start");
+})();
+</script>
+</body>
+</html>
